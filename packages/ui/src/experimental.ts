@@ -80,6 +80,10 @@ export {
   type WheelDatePickerProps,
 } from "./composed/wheel-date-picker.js";
 export {
+  WheelDateTimePicker,
+  type WheelDateTimePickerProps,
+} from "./composed/wheel-date-time-picker.js";
+export {
   WorkspaceSwitcher,
   type WorkspaceSwitcherItem,
   type WorkspaceSwitcherLabels,

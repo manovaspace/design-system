@@ -1,6 +1,6 @@
 {
   "name": "@manovaspace/storybook",
-  "version": "0.0.14",
+  "version": "0.0.15",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,14 +12,14 @@
     "clean": "rm -rf storybook-static"
   },
   "dependencies": {
-    "@manovaspace/tokens": "^1.0.0",
-    "@manovaspace/ui": "^1.17.0",
+    "@manovaspace/tokens": "^2.0.0",
+    "@manovaspace/ui": "^1.19.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "^7.91.0"
   },
   "devDependencies": {
-    "@manovaspace/devtools": "^0.0.17",
+    "@manovaspace/devtools": "^0.0.18",
     "@manovaspace/tsconfig": "^0.1.2",
     "@storybook/addon-a11y": "^10.6.5",
     "@storybook/addon-docs": "^10.6.5",

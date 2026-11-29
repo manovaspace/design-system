@@ -1,5 +1,18 @@
 # @manovaspace/devtools
 
+## 0.0.18
+
+### Patch Changes
+
+- Updated dependencies [24ffa50]
+- Updated dependencies [4090142]
+- Updated dependencies [7be6d93]
+- Updated dependencies [23f8265]
+- Updated dependencies [7588378]
+- Updated dependencies [226d250]
+  - @manovaspace/ui@1.19.0
+  - @manovaspace/tokens@2.0.0
+
 ## 0.0.17
 
 ### Patch Changes

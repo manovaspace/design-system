@@ -1,5 +1,50 @@
 # @manovaspace/ui
 
+## 1.19.0
+
+### Minor Changes
+
+- 24ffa50: Add logical `start`/`end` side docking to `SheetContent` (`side="start"|"end"`), base `scroll-margin-block-start` sticky-header focus clearance, and `@media (forced-colors: active)` fallback rules in `@manovaspace/ui/styles.css`.
+  
+  Fix forced-colors focus: kit controls use `outline-hidden` instead of `outline-none` (Tailwind v4 `outline-none` has no forced-colors fallback), and the forced-colors `:focus-visible` outline rule now sits outside `@layer base` so it is not overridden by utilities. `--sticky-header-offset` is defined in `styles.css` (default `3.5rem`); `--entity-browser-sticky-top` now defaults to it.
+- 4090142: Extend `AmountInput` with arbitrary-precision string-digits mode, caret-preserving thousands grouping across edits, single-keystroke Backspace/Delete across grouping marks (`٬` / `,`), and raw ASCII digit clipboard copy.
+  
+  String-digits mode requires the explicit `mode="digits"` prop. `AmountInputProps` is now a union: `mode` alone selects the mode, so a string `value` or `defaultValue` without `mode="digits"` is a type error, and `onValueChange` is only accepted in digits mode. Digits mode takes `value?: string`, `defaultValue?: string` and `onValueChange?: (digits: string) => void`.
+  
+  In digits mode, `onChange` receives a number only when the digits are a safe integer (`Number.isSafeInteger`), and `null` when cleared. For larger amounts `onChange` is not called; read `onValueChange` instead.
+- 23f8265: Unify form field controls (`Input`, `Textarea`, `SelectTrigger`, `Combobox`, `DatePicker`, `WheelDatePicker`, `AmountInput`, and new experimental `PickerTrigger`) on a shared `fieldControlVariants` recipe with `size="default"` (40 px) / `"touch"` (44 px) and consistent `default` / `invalid` / `disabled` / `readonly` styling. Add `Field` `counter` slot and Field context wiring for composite `SelectTrigger`, plus `aria-invalid` and `aria-describedby` forwarding on `DatePicker` and `WheelDatePicker`.
+  
+  ### Visual changes
+  
+  - `Combobox` `md` trigger: 36 px to 40 px (`h-9` to `h-10`). `lg` icon size changed.
+  - `DatePicker` and `WheelDatePicker` default trigger: 44 px to 40 px. Pass `size="touch"` for 44 px.
+  - `Textarea` and `SelectTrigger` read the field tokens (`--rounded-field`, `--bg-field`, `--border-line-field`, `--shadow-field`) and use a 2 px focus ring instead of 3 px.
+  - `Field` renders a wrapper row for hint, error and counter.
+  - Read-only inputs get muted styling.
+  - `AmountInput` `size` prop is now `"default" | "touch"`. The native numeric `size` attribute is no longer accepted. This matches `Input`.
+- 226d250: Implement M3 HCT DTCG 2025.10 token pipeline (`@manovaspace/tokens` v2) and SSR/runtime integration in `@manovaspace/ui`:
+  - Migrate `default.json` to DTCG 2025.10 3-tier format (`ref`, `sys`, `comp`, `resolver`, `themes`) while keeping all v1 exports and compatibility bridges intact.
+  - Add strict allowlisted `brand.tokens.json` (`parseBrandTokens`, `validateBrandTokens`) and white-label tenant seed (`parseTenantSeed`, `validateTenantSeed`) validators.
+  - Derive M3 tonal palettes and scheme roles across light/dark and `standard | medium | high` contrast levels via `@material/material-color-utilities`, enforce a WCAG 2.1 contrast gate (`4.5:1` text / `3:1` UI), emit M3 state layers, `shape`/`density`/`motion` scale tokens, colour-blind-safe `--chart-1..5`, flattened hex email/PDF export (`toFlattenedHexTokens`), canonical `--md-sys-color-*` CSS variables, and backwards-compatible shadcn/kit aliases.
+  - Update `OrbitTokensHead`, `TokenProvider`, and `resolveInitialBrandTokens` / `readPublicBrandTokens` (`@manovaspace/ui`) to handle `brand.tokens.json` and tenant `seed.primary` seamlessly.
+  - Validate tenant `logo` (https URL without credentials, max 2048 chars, or base64 `data:image/(png|jpeg|webp|svg+xml)` URI with at most 256 KB payload) and reject CSS/HTML control characters in font family stacks.
+  - Memoize pipeline results (bounded to 64 entries) and cache the parsed `public/brand.tokens.json` per path and mtime on the server.
+  
+  ### Migration notes
+  - shadcn alias values change from `hsl(H S% L%)` to `var(--md-sys-color-*)`, which resolve to hex. Code that wraps them like `hsl(var(--primary))` or does HSL channel math must switch to `var(--primary)` or `color-mix()`.
+  - v1 `OrbitTokensRaw` inputs now resolve through the M3 pipeline, so light colours change too (for example, `background` is no longer pure white).
+  - `deriveSemanticDark` and `invertHslLightness` are deprecated; migrate to the M3 dark scheme roles (`brand.tokens.json` or `resolveBrandTokens`).
+  - Tenant `logo` values must be absolute `https:` URLs or inline data URIs; relative paths such as `tenants/x/logo.svg` are now rejected.
+  
+  - `TabsTrigger` inactive text uses `text-muted-foreground` instead of `text-foreground/60`, which fell below 4.5:1 on the new tab-list surface.
+
+### Patch Changes
+
+- 7be6d93: Button disabled styling now lives on each variant instead of the shared base. Filled and outlined variants (`default`, `destructive`, `outline`, `secondary`, `solid`, `brand`) get the neutral `12%` container (`disabled:bg-foreground/12 disabled:border-foreground/12`). `ghost` and `link` keep transparent disabled containers. Shared rules (`38%` content, no shadow, no opacity dimming) stay on the base. Redundant `dark:disabled:*` duplicates are removed because `foreground` is theme-aware.
+- 7588378: Include the live Storybook reference URL (`https://ui.manova.space`) in `@manovaspace/ui`'s generated `dist/agents/index.md` header and exclude co-located `*.stories.*` files from bundle outputs.
+- Updated dependencies [226d250]
+  - @manovaspace/tokens@2.0.0
+
 ## 1.18.0
 
 ### Minor Changes

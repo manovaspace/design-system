@@ -784,6 +784,44 @@ export type WheelDatePickerProps = {
 };
 
 // @public
+export function WheelDateTimePicker(input: WheelDateTimePickerProps): React_2.JSX.Element;
+
+// @public (undocumented)
+export type WheelDateTimePickerProps = {
+    value?: string | null;
+    onValueChange: (value: string | null) => void;
+    timeZone?: string;
+    locale?: "en" | "fa";
+    min?: string;
+    max?: string;
+    defaultToNow?: boolean;
+    clearable?: boolean;
+    disabled?: boolean;
+    placeholder?: string;
+    labels?: {
+        title?: string;
+        confirm?: string;
+        cancel?: string;
+        clear?: string;
+        close?: string;
+        today?: string;
+        yesterday?: string;
+        year?: string;
+        month?: string;
+        day?: string;
+        hour?: string;
+        minute?: string;
+    };
+    id?: string;
+    "aria-label"?: string;
+    "aria-labelledby"?: string;
+    "aria-invalid"?: boolean | "true" | "false";
+    "aria-describedby"?: string;
+    size?: "default" | "touch";
+    className?: string;
+};
+
+// @public
 export function WorkspaceSwitcher(input: WorkspaceSwitcherProps): React_2.JSX.Element;
 
 // @public

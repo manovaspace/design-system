@@ -1,5 +1,11 @@
 # @manovaspace/ui
 
+## 1.20.0
+
+### Minor Changes
+
+- 4002f13: Add experimental `WheelDateTimePicker` (`@manovaspace/ui/experimental`) for Jalali calendar date + 24-hour time selection in `Asia/Tehran` (UTC ISO-8601 instant in/out, `defaultToNow`, `امروز`/`دیروز` quick actions preserving time, `clearable`, and `fa`/`en` locale support).
+
 ## 1.19.1
 
 ### Patch Changes

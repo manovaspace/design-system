@@ -1,5 +1,5 @@
 ---
-"@manovaspace/tokens": minor
+"@manovaspace/tokens": major
 "@manovaspace/ui": minor
 ---
 

@@ -6,11 +6,13 @@
 import type { ReactNode } from "react";
 import {
   EntityMobileEmptyFiltered,
+  EntityMobileError,
   EntityMobileLoadingList,
   EntityMobileMessage,
 } from "./entity-mobile-states.js";
 import {
   EntityTableEmptyFiltered,
+  EntityTableError,
   EntityTableLoadingRows,
   EntityTableMessageRow,
 } from "./entity-table-states.js";
@@ -21,6 +23,8 @@ export type EntityListQueryState = {
   isEmpty: boolean;
   hasActiveFilters?: boolean;
   loadErrorMessage: string;
+  retryLabel?: string;
+  onRetry?: () => void;
   emptyMessage: string;
   emptyFilteredMessage?: string;
   clearFiltersLabel?: string;
@@ -45,6 +49,8 @@ export function EntityListBody({
     isEmpty,
     hasActiveFilters,
     loadErrorMessage,
+    retryLabel,
+    onRetry,
     emptyMessage,
     emptyFilteredMessage,
     clearFiltersLabel,
@@ -59,9 +65,12 @@ export function EntityListBody({
 
   if (isError) {
     return (
-      <EntityTableMessageRow colSpan={colSpan} tone="destructive">
-        {loadErrorMessage}
-      </EntityTableMessageRow>
+      <EntityTableError
+        colSpan={colSpan}
+        message={loadErrorMessage}
+        retryLabel={retryLabel}
+        onRetry={onRetry}
+      />
     );
   }
 
@@ -105,6 +114,8 @@ export function EntityMobileListBody({
     isEmpty,
     hasActiveFilters,
     loadErrorMessage,
+    retryLabel,
+    onRetry,
     emptyMessage,
     emptyFilteredMessage,
     clearFiltersLabel,
@@ -119,9 +130,11 @@ export function EntityMobileListBody({
 
   if (isError) {
     return (
-      <EntityMobileMessage tone="destructive">
-        {loadErrorMessage}
-      </EntityMobileMessage>
+      <EntityMobileError
+        message={loadErrorMessage}
+        retryLabel={retryLabel}
+        onRetry={onRetry}
+      />
     );
   }
 

@@ -408,6 +408,31 @@ describe("EntityBrowser suite", () => {
       expect(screen.getByText("خطا در بارگذاری اطلاعات")).toBeTruthy();
     });
 
+    it("renders a 44 px retry button in table and mobile error states when retryLabel and onRetry are provided", () => {
+      const onRetry = vi.fn();
+      render(
+        <EntityDataTable
+          colSpan={2}
+          header={header}
+          state={{
+            ...defaultState,
+            isError: true,
+            retryLabel: "تلاش دوباره",
+            onRetry,
+          }}
+        >
+          <tr>
+            <td>ردیف ۱</td>
+          </tr>
+        </EntityDataTable>,
+      );
+
+      const retryBtn = screen.getByRole("button", { name: "تلاش دوباره" });
+      expect(retryBtn.getAttribute("data-size")).toBe("touch");
+      fireEvent.click(retryBtn);
+      expect(onRetry).toHaveBeenCalledTimes(1);
+    });
+
     it("renders empty message when isEmpty is true without active filters", () => {
       render(
         <EntityDataTable

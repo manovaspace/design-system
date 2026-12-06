@@ -50,6 +50,31 @@ export function EntityMobileMessage({
   );
 }
 
+export function EntityMobileError({
+  message,
+  retryLabel,
+  onRetry,
+}: {
+  message: string;
+  retryLabel?: string;
+  onRetry?: () => void;
+}) {
+  if (!retryLabel || !onRetry) {
+    return (
+      <EntityMobileMessage tone="destructive">{message}</EntityMobileMessage>
+    );
+  }
+
+  return (
+    <div className="flex flex-col items-center gap-3 px-4 py-10 text-center">
+      <p className="text-sm text-destructive">{message}</p>
+      <Button type="button" variant="outline" size="touch" onClick={onRetry}>
+        {retryLabel}
+      </Button>
+    </div>
+  );
+}
+
 export function EntityMobileEmptyFiltered({
   message,
   clearLabel,

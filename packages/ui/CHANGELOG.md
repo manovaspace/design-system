@@ -1,5 +1,12 @@
 # @manovaspace/ui
 
+## 1.21.0
+
+### Minor Changes
+
+- ac63367: Add optional `retryLabel` and `onRetry` to `EntityListQueryState` with a 44 px (`size="touch"`) retry button in both table and mobile error states.
+- a100eab: Add `interactive` prop on `TableRow` and `TableRowAction` button/link primitive for accessible full-row table actions without consumer overrides.
+
 ## 1.20.0
 
 ### Minor Changes

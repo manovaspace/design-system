@@ -696,6 +696,8 @@ export type EntityListQueryState = {
     isEmpty: boolean;
     hasActiveFilters?: boolean;
     loadErrorMessage: string;
+    retryLabel?: string;
+    onRetry?: () => void;
     emptyMessage: string;
     emptyFilteredMessage?: string;
     clearFiltersLabel?: string;

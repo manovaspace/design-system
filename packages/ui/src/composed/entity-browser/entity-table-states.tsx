@@ -65,6 +65,37 @@ export function EntityTableMessageRow({
   );
 }
 
+export function EntityTableError({
+  colSpan,
+  message,
+  retryLabel,
+  onRetry,
+}: {
+  colSpan: number;
+  message: string;
+  retryLabel?: string;
+  onRetry?: () => void;
+}) {
+  if (!retryLabel || !onRetry) {
+    return (
+      <EntityTableMessageRow colSpan={colSpan} tone="destructive">
+        {message}
+      </EntityTableMessageRow>
+    );
+  }
+
+  return (
+    <EntityTableMessageRow colSpan={colSpan} tone="destructive">
+      <div className="flex flex-col items-center gap-3">
+        <p>{message}</p>
+        <Button type="button" variant="outline" size="touch" onClick={onRetry}>
+          {retryLabel}
+        </Button>
+      </div>
+    </EntityTableMessageRow>
+  );
+}
+
 export function EntityTableEmptyFiltered({
   colSpan,
   message,

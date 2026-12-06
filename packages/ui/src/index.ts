@@ -335,6 +335,7 @@ export {
   TableHead,
   TableHeader,
   TableRow,
+  TableRowAction,
 } from "./table.js";
 export {
   Tabs,

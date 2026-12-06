@@ -42,12 +42,56 @@ export function TableFooter({
 
 export function TableRow({
   className,
+  interactive = false,
   ...props
-}: React.ComponentProps<typeof PrimitiveTableRow>) {
+}: React.ComponentProps<typeof PrimitiveTableRow> & {
+  interactive?: boolean;
+}) {
   return (
     <PrimitiveTableRow
-      className={cn("hover:bg-muted/50", className)}
+      className={cn(
+        "hover:bg-muted/50",
+        interactive && "relative cursor-pointer",
+        className,
+      )}
       {...props}
+    />
+  );
+}
+
+/**
+ * Primary row action stretched across an interactive `TableRow` via a `before:`
+ * overlay so the entire row is clickable while keeping native button/link semantics.
+ */
+export function TableRowAction({
+  className,
+  href,
+  ...props
+}:
+  | (React.ComponentProps<"button"> & { href?: undefined })
+  | (React.ComponentProps<"a"> & { href: string })) {
+  const sharedClass = cn(
+    "block w-full cursor-pointer text-start text-inherit outline-hidden focus-visible:rounded-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 before:absolute before:inset-0",
+    className,
+  );
+
+  if (href !== undefined) {
+    return (
+      <a
+        data-slot="table-row-action"
+        href={href}
+        className={sharedClass}
+        {...(props as React.ComponentProps<"a">)}
+      />
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      data-slot="table-row-action"
+      className={sharedClass}
+      {...(props as React.ComponentProps<"button">)}
     />
   );
 }

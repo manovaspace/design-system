@@ -263,6 +263,7 @@
   "TableHead",
   "TableHeader",
   "TableRow",
+  "TableRowAction",
   "Tabs",
   "TabsContent",
   "TabsList",

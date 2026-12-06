@@ -1778,7 +1778,16 @@ export function TableHeader(input: React_2.ComponentProps<typeof TableHeader_2>)
 // Warning: (ae-forgotten-export) The symbol "TableRow_2" needs to be exported by the entry point index.d.ts
 //
 // @public (undocumented)
-export function TableRow(input: React_2.ComponentProps<typeof TableRow_2>): React_2.JSX.Element;
+export function TableRow(input: React_2.ComponentProps<typeof TableRow_2> & {
+    interactive?: boolean;
+}): React_2.JSX.Element;
+
+// @public
+export function TableRowAction(input: (React_2.ComponentProps<"button"> & {
+    href?: undefined;
+}) | (React_2.ComponentProps<"a"> & {
+    href: string;
+})): React_2.JSX.Element;
 
 // @public (undocumented)
 export function Tabs(input: React_2.ComponentProps<typeof Tabs_2.Root>): React_2.JSX.Element;

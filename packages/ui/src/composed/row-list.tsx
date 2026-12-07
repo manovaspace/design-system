@@ -7,8 +7,14 @@ import type { JSX } from "react";
 import { CheckIcon, ChevronRightIcon } from "../icons.js";
 import { cn } from "../lib/utils.js";
 
+export type RowGutter = "none" | "sm" | "md";
+
 export type RowListProps = React.ComponentProps<"ul"> & {
   variant?: "flush" | "inset";
+  /** Inline padding applied to child `Row` elements, replacing `--ui-row-gutter` overrides. */
+  gutter?: RowGutter;
+  /** Set `false` inside overflow-hidden cards to keep `variant="flush"` rows flush with the card. */
+  bleed?: boolean;
 };
 
 export type RowProps = Omit<React.ComponentProps<"li">, "children" | "role"> & {
@@ -16,6 +22,8 @@ export type RowProps = Omit<React.ComponentProps<"li">, "children" | "role"> & {
   leading?: React.ReactNode;
   trailing?: React.ReactNode;
   chevron?: boolean;
+  /** Inline padding override for this row, replacing `--ui-row-gutter` arbitrary classes. */
+  gutter?: RowGutter;
   /**
    * Marks the current item of a single-choice list. Sets the selected look
    * (tint and check) and `aria-current`.
@@ -54,6 +62,8 @@ export type RowProps = Omit<React.ComponentProps<"li">, "children" | "role"> & {
  */
 export function RowList({
   variant = "inset",
+  gutter,
+  bleed,
   className,
   role = "list",
   children,
@@ -64,6 +74,8 @@ export function RowList({
       role={role}
       data-slot="row-list"
       data-variant={variant}
+      data-gutter={gutter}
+      data-bleed={bleed === false ? "false" : undefined}
       className={cn("ui-row-list", className)}
       {...props}
     >
@@ -114,6 +126,7 @@ export function Row({
   leading,
   trailing,
   chevron = false,
+  gutter,
   selected = false,
   pressed,
   asChild = false,
@@ -165,6 +178,7 @@ export function Row({
   return (
     <li
       data-slot="row"
+      data-gutter={gutter}
       data-has-leading={leading ? "true" : undefined}
       data-selected={showSelected ? "true" : undefined}
       data-interactive={interactive ? "true" : undefined}

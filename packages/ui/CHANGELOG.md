@@ -1,5 +1,11 @@
 # @manovaspace/ui
 
+## 1.22.0
+
+### Minor Changes
+
+- d0111f5: Add typed `gutter` and `bleed` props on `RowList`, `gutter` on `Row`, `offset` on `FloatingActionButton`, and `stickyTop` on `EntityBrowser` to replace CSS custom-property arbitrary classes.
+
 ## 1.21.0
 
 ### Minor Changes

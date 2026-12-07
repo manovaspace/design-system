@@ -312,6 +312,22 @@
     margin-inline: calc(-1 * var(--page-gutter, 1.25rem));
   }
 
+  .ui-row-list[data-bleed="false"] {
+    --page-gutter: 0px;
+  }
+
+  .ui-row-list[data-gutter="none"] > .ui-row {
+    --ui-row-gutter: 0px;
+  }
+
+  .ui-row-list[data-gutter="sm"] > .ui-row {
+    --ui-row-gutter: 0.5rem;
+  }
+
+  .ui-row-list[data-gutter="md"] > .ui-row {
+    --ui-row-gutter: 1rem;
+  }
+
   /*
    * EntityBrowser body is an overflow-hidden card. A flush RowList inside it
    * would use a negative inline margin and lose the gutter on both sides, so
@@ -343,6 +359,18 @@
     .ui-row {
       --ui-row-gutter: 1rem;
     }
+  }
+
+  .ui-row[data-gutter="none"] {
+    --ui-row-gutter: 0px;
+  }
+
+  .ui-row[data-gutter="sm"] {
+    --ui-row-gutter: 0.5rem;
+  }
+
+  .ui-row[data-gutter="md"] {
+    --ui-row-gutter: 1rem;
   }
 
   .ui-row:not(:last-child):not([data-has-leading]) {

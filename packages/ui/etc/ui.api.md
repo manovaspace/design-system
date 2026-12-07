@@ -629,6 +629,7 @@ export interface EntityBrowserProps {
     primaryAction?: ReactNode;
     resultMeta?: ReactNode;
     stickyToolbar?: boolean;
+    stickyTop?: number | string;
     title?: string;
     toolbar?: ReactNode;
 }
@@ -966,6 +967,7 @@ export const FloatingActionButton: React_2.ForwardRefExoticComponent<Omit<Button
     label: string;
     icon: ReactNode;
     extended?: boolean;
+    offset?: number | string;
     className?: string;
 } & React_2.RefAttributes<HTMLButtonElement>>;
 
@@ -974,6 +976,7 @@ export type FloatingActionButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElem
     label: string;
     icon: ReactNode;
     extended?: boolean;
+    offset?: number | string;
     className?: string;
 };
 
@@ -1469,6 +1472,8 @@ export function RowList(input: RowListProps): JSX.Element;
 // @public (undocumented)
 export type RowListProps = React_2.ComponentProps<"ul"> & {
     variant?: "flush" | "inset";
+    gutter?: RowGutter;
+    bleed?: boolean;
 };
 
 // @public (undocumented)
@@ -1477,6 +1482,7 @@ export type RowProps = Omit<React_2.ComponentProps<"li">, "children" | "role"> &
     leading?: React_2.ReactNode;
     trailing?: React_2.ReactNode;
     chevron?: boolean;
+    gutter?: RowGutter;
     selected?: boolean;
     pressed?: boolean;
     asChild?: boolean;
@@ -2005,6 +2011,7 @@ export const XMarkIcon: lucide_react.LucideIcon;
 
 // Warnings were encountered during analysis:
 //
+// dist/composed/row-list.d.ts:8:5 - (ae-forgotten-export) The symbol "RowGutter" needs to be exported by the entry point index.d.ts
 // dist/direction-provider.d.ts:6:5 - (ae-forgotten-export) The symbol "Direction" needs to be exported by the entry point index.d.ts
 // dist/use-toast.d.ts:41:5 - (ae-forgotten-export) The symbol "ToasterToast" needs to be exported by the entry point index.d.ts
 

@@ -1,6 +1,11 @@
 "use client";
 
-import { type ButtonHTMLAttributes, forwardRef, type ReactNode } from "react";
+import {
+  type ButtonHTMLAttributes,
+  type CSSProperties,
+  forwardRef,
+  type ReactNode,
+} from "react";
 
 import { cn } from "../lib/utils.js";
 
@@ -14,6 +19,8 @@ export type FloatingActionButtonProps = Omit<
   icon: ReactNode;
   /** Shows `label` beside the icon as a pill. Default `false` (56px circle). */
   extended?: boolean;
+  /** Extra bottom clearance (CSS length or px number), replacing `--fab-bottom-offset`. */
+  offset?: number | string;
   className?: string;
 };
 
@@ -32,14 +39,33 @@ export const FloatingActionButton = forwardRef<
   HTMLButtonElement,
   FloatingActionButtonProps
 >(function FloatingActionButton(
-  { label, icon, extended = false, className, type = "button", ...props },
+  {
+    label,
+    icon,
+    extended = false,
+    offset,
+    style,
+    className,
+    type = "button",
+    ...props
+  },
   ref,
 ) {
+  const mergedStyle: CSSProperties | undefined =
+    offset === undefined
+      ? style
+      : ({
+          "--fab-bottom-offset":
+            typeof offset === "number" ? `${offset}px` : offset,
+          ...style,
+        } as CSSProperties);
+
   return (
     <button
       ref={ref}
       type={type}
       {...props}
+      style={mergedStyle}
       aria-label={extended ? undefined : label}
       data-slot="floating-action-button"
       className={cn(

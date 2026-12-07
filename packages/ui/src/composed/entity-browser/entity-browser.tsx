@@ -4,7 +4,7 @@
  */
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "../../lib/utils.js";
 import { EntityBrowserCommandBarProvider } from "./entity-browser-command-bar-context.js";
 
@@ -34,6 +34,8 @@ export interface EntityBrowserProps {
    * it on a parent to clear a fixed header.
    */
   stickyToolbar?: boolean;
+  /** Top offset (CSS length or px number) for `stickyToolbar`, replacing `--entity-browser-sticky-top`. */
+  stickyTop?: number | string;
   /** Body frame. "card" (default): bordered, rounded, shadowed. "flat": no border, radius or shadow, rows run full width. */
   frame?: "card" | "flat";
   children: ReactNode;
@@ -50,6 +52,7 @@ export function EntityBrowser({
   toolbar,
   resultMeta,
   stickyToolbar = false,
+  stickyTop,
   frame = "card",
   children,
   footer,
@@ -60,9 +63,17 @@ export function EntityBrowser({
     hasTitle || Boolean(description || resultMeta || primaryAction);
   // Without a title, resultMeta renders in the header row only (not twice).
   const barMeta = hasTitle ? resultMeta : undefined;
+  const sectionStyle =
+    stickyTop === undefined
+      ? undefined
+      : ({
+          "--entity-browser-sticky-top":
+            typeof stickyTop === "number" ? `${stickyTop}px` : stickyTop,
+        } as CSSProperties);
 
   return (
     <section
+      style={sectionStyle}
       aria-label={hasTitle ? title : ariaLabel}
       data-preset={preset}
       className={cn(

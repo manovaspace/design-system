@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -425,6 +427,21 @@ describe("RowList and Row", () => {
       const row = screen.getByTestId("leading-row");
       expect(row.getAttribute("data-has-leading")).toBe("true");
       expect(row.querySelector('[data-slot="row-leading"]')).toBeTruthy();
+    });
+
+    it("omits data-has-leading and defines block padding for text-only rows", () => {
+      render(<Row data-testid="text-row">Text only</Row>);
+
+      const row = screen.getByTestId("text-row");
+      expect(row.getAttribute("data-has-leading")).toBeNull();
+
+      const stylesCss = fs.readFileSync(
+        path.resolve(import.meta.dirname, "../styles.css"),
+        "utf8",
+      );
+      expect(stylesCss).toMatch(
+        /\.ui-row:not\(\[data-has-leading\]\)\s*\{\s*padding-block:\s*0\.75rem;/,
+      );
     });
 
     it("renders trailing content", () => {

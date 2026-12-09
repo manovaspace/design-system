@@ -441,7 +441,7 @@ export type ComboboxProps = {
 export const ComputerDesktopIcon: lucide_react.LucideIcon;
 
 // @public
-export function ConfirmDialog(input: ConfirmDialogProps): React_2.JSX.Element;
+export function ConfirmDialog(props: ConfirmDialogProps): React_2.JSX.Element;
 
 // @public (undocumented)
 export type ConfirmDialogProps = {
@@ -452,7 +452,8 @@ export type ConfirmDialogProps = {
     description?: React_2.ReactNode;
     confirmLabel?: React_2.ReactNode;
     cancelLabel?: React_2.ReactNode;
-    variant?: "default" | "destructive";
+    variant?: "default" | "destructive" | "warning";
+    icon?: React_2.ReactNode;
     onConfirm: () => void;
 };
 

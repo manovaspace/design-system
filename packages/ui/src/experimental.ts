@@ -12,6 +12,13 @@ export {
   CollapsibleTrigger,
 } from "./collapsible.js";
 export {
+  type ConfirmFn,
+  type ConfirmOptions,
+  ConfirmProvider,
+  type ConfirmProviderProps,
+  useConfirm,
+} from "./composed/confirm-dialog.js";
+export {
   CopyableMoney,
   CopyableMoneyLine,
   type CopyableMoneyLineProps,

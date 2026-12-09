@@ -33,6 +33,7 @@ function IconPackSection({
               className="flex items-center gap-2.5 rounded-md border border-border bg-card px-2.5 py-2"
             >
               <Icon
+                aria-hidden="true"
                 className={
                   isDirectional
                     ? "size-4 shrink-0 text-foreground rtl:-scale-x-100"
@@ -103,7 +104,4 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Catalog: Story = {
-  // a11y debt: svg-img-alt — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
-};
+export const Catalog: Story = {};

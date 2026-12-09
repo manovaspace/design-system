@@ -204,6 +204,7 @@ export const TagsInput = React.forwardRef<HTMLInputElement, TagsInputProps>(
       <div
         role="group"
         aria-label={ariaLabel}
+        aria-disabled={disabled || undefined}
         onClick={handleContainerClick}
         className={cn(
           "relative flex min-h-10 w-full flex-wrap items-center gap-1.5 ps-2 pe-2 py-1.5 text-sm",

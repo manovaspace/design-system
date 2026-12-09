@@ -24,8 +24,6 @@ export const Default: Story = {
 };
 
 export const StatesAndAddons: Story = {
-  // a11y debt: label — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
   render: () => (
     <div className="flex w-72 flex-col gap-3">
       <Input placeholder="Default (40 px)" />
@@ -36,7 +34,11 @@ export const StatesAndAddons: Story = {
         endAddon={<span className="text-xs">IRR</span>}
       />
       <Input aria-invalid placeholder="Invalid state" />
-      <Input disabled defaultValue="Disabled value" />
+      <Input
+        disabled
+        aria-label="Disabled input"
+        defaultValue="Disabled value"
+      />
     </div>
   ),
 };

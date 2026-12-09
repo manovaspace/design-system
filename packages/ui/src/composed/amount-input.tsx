@@ -478,6 +478,7 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(
       >
         <div
           data-slot="amount-input-control"
+          aria-disabled={disabled || undefined}
           className={cn(
             fieldControlVariants({
               size,

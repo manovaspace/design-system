@@ -254,4 +254,10 @@ describe("TagsInput", () => {
     expect(ref.current).toBeDefined();
     expect(ref.current?.tagName).toBe("INPUT");
   });
+
+  it("marks the group container aria-disabled when disabled", () => {
+    render(<TagsInput disabled defaultValue={["readonly"]} locale="en" />);
+    const group = screen.getByRole("group");
+    expect(group.getAttribute("aria-disabled")).toBe("true");
+  });
 });

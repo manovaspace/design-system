@@ -13,5 +13,6 @@ describe("Alert", () => {
     );
 
     expect(screen.getByRole("alert").textContent).toBe("Save failedTry again.");
+    expect(screen.queryByRole("heading")).toBeNull();
   });
 });

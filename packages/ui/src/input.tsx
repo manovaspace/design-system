@@ -51,6 +51,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       <div
         data-slot="input-root"
         dir={dir}
+        aria-disabled={props.disabled || undefined}
         className={cn(
           fieldControlVariants({ size: controlSize, state, adornment: "none" }),
           "flex items-center gap-2",

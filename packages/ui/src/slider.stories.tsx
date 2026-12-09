@@ -12,8 +12,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  // a11y debt: aria-input-field-name — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
   render: () => (
     <div className="w-72 space-y-6">
       <Slider

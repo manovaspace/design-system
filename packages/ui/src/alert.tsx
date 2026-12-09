@@ -40,12 +40,13 @@ export function AlertTitle({
   ...props
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
-    <h5
+    <div
+      data-slot="alert-title"
       className={cn(
         "mb-1 font-semibold leading-none tracking-tight",
         className,
       )}
-      {...props}
+      {...(props as React.HTMLAttributes<HTMLDivElement>)}
     />
   );
 }

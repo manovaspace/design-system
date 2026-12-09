@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { Button } from "./button.js";
 import {
@@ -21,8 +21,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  // a11y debt: aria-hidden-focus — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
   render: () => (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -42,5 +40,7 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Actions" }));
     const body = within(document.body);
     await body.findByRole("menuitem", { name: "Edit item" });
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(body.queryByRole("menu")).toBeNull());
   },
 };

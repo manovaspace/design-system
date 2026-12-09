@@ -570,4 +570,12 @@ describe("AmountInput", () => {
       "1234567890123456789012345",
     );
   });
+
+  it("marks the control container aria-disabled when disabled", () => {
+    const { container } = render(<AmountInput disabled defaultValue={1000} />);
+    const control = container.querySelector(
+      '[data-slot="amount-input-control"]',
+    );
+    expect(control?.getAttribute("aria-disabled")).toBe("true");
+  });
 });

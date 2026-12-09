@@ -1,5 +1,11 @@
 # @manovaspace/tokens
 
+## 2.1.0
+
+### Minor Changes
+
+- c9ff607: Add product tone tokens (`brand-dark`, `brand-soft`, `line-strong`, `faint`, `danger-ink`) with Tailwind mappings, explicit `--input` 3:1 contrast checks, and `@layer tokens` output for static token CSS.
+
 ## 2.0.0
 
 ### Major Changes

@@ -1,5 +1,15 @@
 # @manovaspace/ui
 
+## 1.24.0
+
+### Minor Changes
+
+- 11b0477: Add experimental selection and action controls (`SelectablePill`, `SelectableImageTile`, `ColorSwatchPicker`, `FilePickerTrigger`, `ActionTile`) to `@manovaspace/ui/experimental`.
+
+### Patch Changes
+
+- cc07bb4: Enforce a 44 px minimum touch target below `lg` (`max-lg:min-h-11` / `max-lg:min-w-11`) on `fieldControlVariants` default size and `Button` `default`, `sm`, `lg`, `icon`, `icon-sm`, and `icon-lg` sizes while keeping desktop heights unchanged.
+
 ## 1.23.0
 
 ### Minor Changes

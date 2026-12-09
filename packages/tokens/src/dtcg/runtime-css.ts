@@ -1,4 +1,5 @@
 import { CONTRAST_LEVELS } from "./constants.js";
+import { DEPRECATED_HOVER_CSS_VARS } from "./m3-to-shadcn-aliases.js";
 import { scaleTokensToCssVars } from "./scale-tokens.js";
 import { stateLayersToCssVars } from "./state-layers.js";
 import type {
@@ -14,14 +15,24 @@ function formatCssBlock(
   selector: string,
   entries: Array<[string, string]>,
 ): string {
-  const lines = entries.map(([name, value]) => {
+  const lines: string[] = [];
+  let inDeprecatedGroup = false;
+  for (const [name, value] of entries) {
+    const isDeprecated = DEPRECATED_HOVER_CSS_VARS.has(name);
+    if (isDeprecated && !inDeprecatedGroup) {
+      lines.push(
+        "  /* @deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead. */",
+      );
+    }
+    inDeprecatedGroup = isDeprecated;
     const single = `  ${name}: ${value};`;
     if (single.length > 80 && value.startsWith("var(") && value.endsWith(")")) {
       const inner = value.slice(4, -1);
-      return `  ${name}: var(\n    ${inner}\n  );`;
+      lines.push(`  ${name}: var(\n    ${inner}\n  );`);
+    } else {
+      lines.push(single);
     }
-    return single;
-  });
+  }
   return `${selector} {\n${lines.join("\n")}\n}`;
 }
 
@@ -41,6 +52,9 @@ export function buildComponentCssVars(): Record<string, string> {
     "--button-shadow": "var(--shadow-control)",
     "--button-shadow-press": "var(--shadow-press)",
     "--button-press-transform": "var(--press)",
+    "--button-state-hover-opacity": "var(--md-sys-state-hover-opacity)",
+    "--button-state-focus-opacity": "var(--md-sys-state-focus-opacity)",
+    "--button-state-pressed-opacity": "var(--md-sys-state-pressed-opacity)",
     "--button-disabled-content-opacity":
       "var(--md-sys-state-disabled-content-opacity)",
     "--button-disabled-container-opacity":

@@ -1,14 +1,17 @@
+import fs from "node:fs";
+import path from "node:path";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Button, buttonVariants } from "./button.js";
 
 describe("buttonVariants", () => {
-  it("supports solid variant with border, background, and hover", () => {
+  it("supports solid variant with border, background, and state layer", () => {
     const classes = buttonVariants({ variant: "solid" });
     expect(classes).toContain("bg-secondary");
     expect(classes).toContain("text-secondary-foreground");
     expect(classes).toContain("border-border");
-    expect(classes).toContain("hover:bg-secondary-hover");
+    expect(classes).toContain("ui-state-layer");
+    expect(classes).not.toContain("hover:bg-secondary-hover");
   });
 
   it("supports secondary variant with border and background", () => {
@@ -21,14 +24,16 @@ describe("buttonVariants", () => {
     const classes = buttonVariants({ variant: "default" });
     expect(classes).toContain("bg-primary");
     expect(classes).toContain("text-primary-foreground");
-    expect(classes).toContain("hover:bg-primary-hover");
+    expect(classes).toContain("ui-state-layer");
+    expect(classes).not.toContain("hover:bg-primary-hover");
   });
 
-  it("supports brand variant with brand tokens and shadows", () => {
+  it("supports brand variant with brand tokens, state layer, and shadows", () => {
     const classes = buttonVariants({ variant: "brand" });
     expect(classes).toContain("bg-[var(--color-brand)]");
     expect(classes).toContain("text-[var(--color-brand-foreground)]");
-    expect(classes).toContain("hover:bg-[var(--color-brand)]/90");
+    expect(classes).toContain("ui-state-layer");
+    expect(classes).not.toContain("hover:bg-[var(--color-brand)]/90");
     expect(classes).toContain("shadow-[var(--shadow-control)]");
     expect(classes).toContain("active:shadow-[var(--shadow-press)]");
   });
@@ -179,5 +184,55 @@ describe("Button variant shadow", () => {
     render(<Button variant="link">Link</Button>);
     const button = screen.getByRole("button", { name: "Link" });
     expect(button.className).not.toContain("shadow-[var(--shadow-sm)]");
+  });
+});
+
+describe("buttonVariants M3 state layers", () => {
+  const stateLayerVariants = [
+    "default",
+    "destructive",
+    "outline",
+    "secondary",
+    "solid",
+    "ghost",
+    "brand",
+  ] as const;
+  const legacyHoverClasses = [
+    "hover:bg-primary-hover",
+    "hover:bg-secondary-hover",
+    "hover:bg-destructive-hover",
+    "hover:bg-accent-hover",
+    "hover:bg-muted-hover",
+  ] as const;
+
+  it.each(stateLayerVariants)(
+    "%s applies ui-state-layer instead of opaque *-hover tone shifts",
+    (variant) => {
+      const classes = buttonVariants({ variant });
+      expect(classes).toContain("ui-state-layer");
+      for (const legacy of legacyHoverClasses) {
+        expect(classes).not.toContain(legacy);
+      }
+    },
+  );
+
+  it("keeps link variant free of container state-layer overlay", () => {
+    const classes = buttonVariants({ variant: "link" });
+    expect(classes).toContain("hover:underline");
+    expect(classes).not.toContain("ui-state-layer");
+  });
+
+  it("defines .ui-state-layer in styles.css driven by M3 state opacity tokens", () => {
+    const stylesCss = fs.readFileSync(
+      path.resolve(import.meta.dirname, "styles.css"),
+      "utf8",
+    );
+    expect(stylesCss).toContain(".ui-state-layer");
+    expect(stylesCss).toContain("color-mix(");
+    expect(stylesCss).toContain("--md-sys-state-hover-opacity");
+    expect(stylesCss).toContain("--md-sys-state-focus-opacity");
+    expect(stylesCss).toContain("--md-sys-state-pressed-opacity");
+    expect(stylesCss).toContain(":disabled");
+    expect(stylesCss).toContain("@deprecated");
   });
 });

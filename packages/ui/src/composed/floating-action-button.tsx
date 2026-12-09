@@ -69,7 +69,7 @@ export const FloatingActionButton = forwardRef<
       aria-label={extended ? undefined : label}
       data-slot="floating-action-button"
       className={cn(
-        "fixed z-40 end-4 bottom-[calc(1rem+env(safe-area-inset-bottom,0px)+var(--fab-bottom-offset,0px))] inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground shadow-lg transition-[transform,box-shadow] hover:bg-primary/90 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 motion-reduce:transition-none",
+        "ui-state-layer fixed z-40 end-4 bottom-[calc(1rem+env(safe-area-inset-bottom,0px)+var(--fab-bottom-offset,0px))] inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground shadow-lg transition-[transform,box-shadow] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 motion-reduce:transition-none",
         extended ? "min-h-14 px-5" : "size-14",
         className,
       )}

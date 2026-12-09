@@ -110,7 +110,7 @@ function CardIconAffordance({
 const triggerClassName = cn(
   "group/card-number inline-flex items-center gap-1 leading-none",
   "rounded-[var(--radius-md)] px-1.5 py-0.5 -mx-1.5",
-  "transition-colors",
+  "transition-all",
   "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50",
 );
 
@@ -183,11 +183,7 @@ export function CardNumber({
   return (
     <button
       type="button"
-      className={cn(
-        triggerClassName,
-        "cursor-copy hover:bg-muted/70 active:bg-muted",
-        className,
-      )}
+      className={cn(triggerClassName, "ui-state-layer cursor-copy", className)}
       aria-label={copied ? labels.copied : labels.copy}
       onClick={(event) => {
         stopIfNeeded(event);

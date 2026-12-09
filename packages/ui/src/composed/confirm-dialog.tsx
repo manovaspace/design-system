@@ -21,6 +21,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "../alert-dialog.js";
+import { buttonVariants } from "../button.js";
 import { cn } from "../lib/utils.js";
 
 const WARNING_ACTION_CLASS =
@@ -135,6 +136,13 @@ function ConfirmDialogBase({
     };
   }, [resolvedOpen, onOutsideDismiss, contentRef]);
 
+  const actionClassName =
+    variant === "warning"
+      ? WARNING_ACTION_CLASS
+      : variant === "destructive"
+        ? buttonVariants({ variant: "destructive" })
+        : undefined;
+
   return (
     <AlertDialog open={resolvedOpen} onOpenChange={handleOpenChange}>
       {trigger ? (
@@ -165,13 +173,7 @@ function ConfirmDialogBase({
         <AlertDialogFooter>
           <AlertDialogCancel>{cancelLabel}</AlertDialogCancel>
           <AlertDialogAction
-            className={cn(
-              variant === "warning"
-                ? WARNING_ACTION_CLASS
-                : variant === "destructive"
-                  ? "bg-destructive text-destructive-foreground hover:bg-destructive-hover"
-                  : "bg-primary text-primary-foreground hover:bg-primary-hover",
-            )}
+            className={actionClassName}
             onClick={handleConfirm}
           >
             {confirmLabel}

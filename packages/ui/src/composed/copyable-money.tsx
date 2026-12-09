@@ -125,8 +125,7 @@ export function CopyableMoney({
       className={cn(
         "copyable-money group/copyable-money inline-flex items-center gap-1.5",
         "rounded-[var(--radius-md)] px-1.5 py-0.5 -mx-1.5",
-        "cursor-copy transition-colors",
-        "hover:bg-muted/70 active:bg-muted",
+        "ui-state-layer cursor-copy transition-all",
         "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50",
         className,
       )}

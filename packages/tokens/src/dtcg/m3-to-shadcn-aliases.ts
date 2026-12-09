@@ -53,6 +53,7 @@ export const SHADCN_SEMANTIC_VAR_NAMES = [
   "bg-field",
   "motion",
   "ease-motion",
+  // @deprecated Legacy hover aliases kept for backwards compatibility; use M3 state layers (--md-sys-state-*-opacity).
   "primary-hover",
   "secondary-hover",
   "destructive-hover",
@@ -64,6 +65,22 @@ export const SHADCN_SEMANTIC_VAR_NAMES = [
   "faint",
   "danger-ink",
 ] as const;
+
+/**
+ * CSS variable names for legacy opaque `*-hover` tokens.
+ * @deprecated Kept for backwards compatibility; interactive components consume M3 state layer opacities instead.
+ */
+export const DEPRECATED_HOVER_CSS_VARS: ReadonlySet<string> = new Set([
+  "--md-sys-color-primary-hover",
+  "--md-sys-color-secondary-container-hover",
+  "--md-sys-color-error-hover",
+  "--md-sys-color-surface-container-hover",
+  "--primary-hover",
+  "--secondary-hover",
+  "--destructive-hover",
+  "--accent-hover",
+  "--muted-hover",
+]);
 
 const M3_ROLE_TO_CSS_VAR: ReadonlyArray<[keyof M3ColorRoles, string]> = [
   ["primary", "--md-sys-color-primary"],
@@ -111,6 +128,7 @@ const M3_ROLE_TO_CSS_VAR: ReadonlyArray<[keyof M3ColorRoles, string]> = [
   ["onWarning", "--md-sys-color-on-warning"],
   ["warningContainer", "--md-sys-color-warning-container"],
   ["onWarningContainer", "--md-sys-color-on-warning-container"],
+  // @deprecated Kept for backwards compatibility; use M3 state layers (--md-sys-state-*-opacity).
   ["primaryHover", "--md-sys-color-primary-hover"],
   ["secondaryContainerHover", "--md-sys-color-secondary-container-hover"],
   ["errorHover", "--md-sys-color-error-hover"],
@@ -192,6 +210,7 @@ export function resolveSemanticHexMap(
     "bg-field": card,
     motion: scale.motionVars.duration,
     "ease-motion": scale.motionVars.ease,
+    // @deprecated Kept for backwards compatibility; use M3 state layers (--md-sys-state-*-opacity).
     "primary-hover": m3.primaryHover,
     "secondary-hover": m3.secondaryContainerHover,
     "destructive-hover": m3.errorHover,
@@ -273,6 +292,7 @@ export function buildShadcnAliasCssVars(
     "--bg-field": cardVar,
     "--motion": "var(--md-sys-motion-duration, 150ms)",
     "--ease-motion": "var(--md-sys-motion-ease, cubic-bezier(0.16, 1, 0.3, 1))",
+    // @deprecated Kept for backwards compatibility; use M3 state layers (--md-sys-state-*-opacity).
     "--primary-hover": "var(--md-sys-color-primary-hover)",
     "--secondary-hover": "var(--md-sys-color-secondary-container-hover)",
     "--destructive-hover": "var(--md-sys-color-error-hover)",

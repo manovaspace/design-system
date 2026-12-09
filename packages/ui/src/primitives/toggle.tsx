@@ -7,20 +7,20 @@ import type * as React from "react";
 import { cn } from "../lib/utils.js";
 
 /**
- * Hover fills must not fight `data-[state=on]` fills.
- * Off: `hover:not-data-[state=on]:…`
- * On:  `data-[state=on]:hover:…` (higher specificity; consumers can override).
+ * State layers overlay on-colour tints via `.ui-state-layer` without fighting `data-[state=on]` fills.
+ * Off: `hover:not-data-[state=on]:text-…`
+ * On:  `data-[state=on]:hover:text-…` (higher specificity; consumers can override).
  * @experimental
  */
 const toggleVariants = cva(
   [
-    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[color,box-shadow] outline-hidden",
-    "hover:not-data-[state=on]:bg-muted-hover hover:not-data-[state=on]:text-muted-foreground",
+    "ui-state-layer inline-flex cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-hidden",
+    "hover:not-data-[state=on]:text-muted-foreground",
     "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
     "disabled:pointer-events-none disabled:opacity-50",
     "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
     "data-[state=on]:bg-accent data-[state=on]:text-accent-foreground",
-    "data-[state=on]:hover:bg-accent-hover data-[state=on]:hover:text-accent-foreground",
+    "data-[state=on]:hover:text-accent-foreground",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   ].join(" "),
   {
@@ -29,8 +29,8 @@ const toggleVariants = cva(
         default: "bg-transparent",
         outline: [
           "border border-input bg-transparent shadow-xs",
-          "hover:not-data-[state=on]:bg-accent-hover hover:not-data-[state=on]:text-accent-foreground",
-          "data-[state=on]:hover:bg-accent-hover data-[state=on]:hover:text-accent-foreground",
+          "hover:not-data-[state=on]:text-accent-foreground",
+          "data-[state=on]:hover:text-accent-foreground",
         ].join(" "),
       },
       size: {

@@ -2397,7 +2397,8 @@
           "components": [0, 0.258824, 0.698039],
           "hex": "#0042b2"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
       },
       "secondaryContainerHover": {
         "$value": {
@@ -2405,7 +2406,8 @@
           "components": [0.803922, 0.8, 0.8],
           "hex": "#cdcccc"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
       },
       "errorHover": {
         "$value": {
@@ -2413,7 +2415,8 @@
           "components": [0.611765, 0, 0.05098],
           "hex": "#9c000d"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
       },
       "surfaceContainerHover": {
         "$value": {
@@ -2421,7 +2424,8 @@
           "components": [0.882353, 0.87451, 0.87451],
           "hex": "#e1dfdf"
         },
-        "$type": "color"
+        "$type": "color",
+        "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
       },
       "chart1": {
         "$value": {
@@ -3099,6 +3103,7 @@
           "hex": "#0042b2"
         },
         "$type": "color",
+        "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead.",
         "$extensions": {
           "org.manovaspace.tokens": {
             "cssVarValue": "var(--md-sys-color-primary-hover)"
@@ -3112,6 +3117,7 @@
           "hex": "#cdcccc"
         },
         "$type": "color",
+        "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead.",
         "$extensions": {
           "org.manovaspace.tokens": {
             "cssVarValue": "var(--md-sys-color-secondary-container-hover)"
@@ -3125,6 +3131,7 @@
           "hex": "#9c000d"
         },
         "$type": "color",
+        "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead.",
         "$extensions": {
           "org.manovaspace.tokens": {
             "cssVarValue": "var(--md-sys-color-error-hover)"
@@ -3138,6 +3145,7 @@
           "hex": "#cdcccc"
         },
         "$type": "color",
+        "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead.",
         "$extensions": {
           "org.manovaspace.tokens": {
             "cssVarValue": "var(--md-sys-color-secondary-container-hover)"
@@ -3151,6 +3159,7 @@
           "hex": "#e1dfdf"
         },
         "$type": "color",
+        "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead.",
         "$extensions": {
           "org.manovaspace.tokens": {
             "cssVarValue": "var(--md-sys-color-surface-container-hover)"
@@ -3725,7 +3734,8 @@
               "components": [0, 0.258824, 0.698039],
               "hex": "#0042b2"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "secondaryContainerHover": {
             "$value": {
@@ -3733,7 +3743,8 @@
               "components": [0.803922, 0.8, 0.8],
               "hex": "#cdcccc"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "errorHover": {
             "$value": {
@@ -3741,7 +3752,8 @@
               "components": [0.611765, 0, 0.05098],
               "hex": "#9c000d"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "surfaceContainerHover": {
             "$value": {
@@ -3749,7 +3761,8 @@
               "components": [0.882353, 0.87451, 0.87451],
               "hex": "#e1dfdf"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "chart1": {
             "$value": {
@@ -4163,7 +4176,8 @@
               "components": [0, 0.12549, 0.372549],
               "hex": "#00205f"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "secondaryContainerHover": {
             "$value": {
@@ -4171,7 +4185,8 @@
               "components": [0.34902, 0.352941, 0.352941],
               "hex": "#595a5a"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "errorHover": {
             "$value": {
@@ -4179,7 +4194,8 @@
               "components": [0.32549, 0, 0.011765],
               "hex": "#530003"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "surfaceContainerHover": {
             "$value": {
@@ -4187,7 +4203,8 @@
               "components": [0.858824, 0.854902, 0.85098],
               "hex": "#dbdad9"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "chart1": {
             "$value": {
@@ -4601,7 +4618,8 @@
               "components": [0, 0.090196, 0.294118],
               "hex": "#00174b"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "secondaryContainerHover": {
             "$value": {
@@ -4609,7 +4627,8 @@
               "components": [0.215686, 0.215686, 0.215686],
               "hex": "#373737"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "errorHover": {
             "$value": {
@@ -4617,7 +4636,8 @@
               "components": [0.254902, 0, 0.007843],
               "hex": "#410002"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "surfaceContainerHover": {
             "$value": {
@@ -4625,7 +4645,8 @@
               "components": [0.835294, 0.831373, 0.831373],
               "hex": "#d5d4d4"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "chart1": {
             "$value": {
@@ -5041,7 +5062,8 @@
               "components": [0.827451, 0.862745, 1],
               "hex": "#d3dcff"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "secondaryContainerHover": {
             "$value": {
@@ -5049,7 +5071,8 @@
               "components": [0.352941, 0.352941, 0.352941],
               "hex": "#5a5a5a"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "errorHover": {
             "$value": {
@@ -5057,7 +5080,8 @@
               "components": [1, 0.827451, 0.803922],
               "hex": "#ffd3cd"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "surfaceContainerHover": {
             "$value": {
@@ -5065,7 +5089,8 @@
               "components": [0.160784, 0.164706, 0.164706],
               "hex": "#292a2a"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "chart1": {
             "$value": {
@@ -5479,7 +5504,8 @@
               "components": [0.945098, 0.94902, 1],
               "hex": "#f1f2ff"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "secondaryContainerHover": {
             "$value": {
@@ -5487,7 +5513,8 @@
               "components": [0.65098, 0.647059, 0.647059],
               "hex": "#a6a5a5"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "errorHover": {
             "$value": {
@@ -5495,7 +5522,8 @@
               "components": [1, 0.941176, 0.933333],
               "hex": "#fff0ee"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "surfaceContainerHover": {
             "$value": {
@@ -5503,7 +5531,8 @@
               "components": [0.196078, 0.2, 0.2],
               "hex": "#323333"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "chart1": {
             "$value": {
@@ -5917,7 +5946,8 @@
               "components": [1, 1, 1],
               "hex": "#ffffff"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "secondaryContainerHover": {
             "$value": {
@@ -5925,7 +5955,8 @@
               "components": [0.858824, 0.847059, 0.847059],
               "hex": "#dbd8d8"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "errorHover": {
             "$value": {
@@ -5933,7 +5964,8 @@
               "components": [1, 1, 1],
               "hex": "#ffffff"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "surfaceContainerHover": {
             "$value": {
@@ -5941,7 +5973,8 @@
               "components": [0.231373, 0.231373, 0.235294],
               "hex": "#3b3b3c"
             },
-            "$type": "color"
+            "$type": "color",
+            "$description": "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead."
           },
           "chart1": {
             "$value": {

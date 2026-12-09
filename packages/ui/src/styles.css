@@ -15,18 +15,23 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  /* @deprecated Use M3 state layers (.ui-state-layer / --md-sys-state-*-opacity) instead. */
   --color-primary-hover: var(--primary-hover);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  /* @deprecated Use M3 state layers (.ui-state-layer / --md-sys-state-*-opacity) instead. */
   --color-secondary-hover: var(--secondary-hover);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  /* @deprecated Use M3 state layers (.ui-state-layer / --md-sys-state-*-opacity) instead. */
   --color-muted-hover: var(--muted-hover);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  /* @deprecated Use M3 state layers (.ui-state-layer / --md-sys-state-*-opacity) instead. */
   --color-accent-hover: var(--accent-hover);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  /* @deprecated Use M3 state layers (.ui-state-layer / --md-sys-state-*-opacity) instead. */
   --color-destructive-hover: var(--destructive-hover);
   --color-border: var(--border);
   --color-input: var(--input);
@@ -138,6 +143,17 @@
   ) {
     border: 1px solid Highlight;
   }
+
+  .ui-state-layer {
+    background-image: none;
+  }
+}
+
+/* M3 state-layer overlay opacity (registered so transition-all animates it smoothly). */
+@property --_ui-state-opacity {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
 }
 
 /* Scroll-aware edge fades (shadcn scroll-fade pattern). */
@@ -285,6 +301,68 @@
 }
 
 @layer components {
+  /*
+   * M3 state-layer overlay: draws hover (8%), focus-visible (10%), and
+   * pressed (10%) on-colour overlays driven by --md-sys-state-*-opacity
+   * without replacing background-color or colliding with ::before/::after.
+   */
+  .ui-state-layer {
+    --_ui-state-opacity: 0;
+    --_ui-state-tint: color-mix(
+      in srgb,
+      transparent,
+      var(--ui-state-color, currentColor) calc(var(--_ui-state-opacity) * 100%)
+    );
+    background-image: linear-gradient(
+      to bottom,
+      var(--_ui-state-tint),
+      var(--_ui-state-tint)
+    );
+    transition: --_ui-state-opacity var(--motion, 150ms)
+      var(--ease-motion, ease);
+  }
+
+  @media (hover: hover) {
+    .ui-state-layer:where(
+        :not(
+          :disabled,
+          [aria-disabled="true"],
+          [data-disabled=""],
+          [data-disabled="true"]
+        )
+      ):hover {
+      --_ui-state-opacity: var(--md-sys-state-hover-opacity, 0.08);
+    }
+  }
+
+  .ui-state-layer:where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [data-disabled=""],
+      [data-disabled="true"]
+    )
+  ):focus-visible {
+    --_ui-state-opacity: var(--md-sys-state-focus-opacity, 0.1);
+  }
+
+  .ui-state-layer:where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [data-disabled=""],
+      [data-disabled="true"]
+    )
+  ):active {
+    --_ui-state-opacity: var(--md-sys-state-pressed-opacity, 0.1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-state-layer {
+      transition: none;
+    }
+  }
+
   /*
    * Loading placeholder sweep. Uses --muted and --card only, never --accent, so
    * brand accents do not tint skeletons. Without this stylesheet the element

@@ -120,7 +120,7 @@ export const DENSITY_SCALES: readonly DensityScale[];
 // @public (undocumented)
 export type DensityScale = "comfortable" | "compact" | "default";
 
-// @public
+// @public @deprecated
 export function deriveHoverCss(baseCss: string, scheme: ColorScheme, delta: number): string;
 
 // @public @deprecated (undocumented)
@@ -218,7 +218,7 @@ export function generateColorScale(anchorHex: string, anchorStep: ColorStep): Re
 // @public (undocumented)
 export function hexToOklch(hex: string): Oklch;
 
-// @public
+// @public @deprecated
 export const INTERACTION_HOVER_SOURCES: Readonly<Record<string, {
     delta: number;
 }>>;
@@ -550,7 +550,7 @@ export function tokensToSplitCss(tokens: OrbitTokens): {
     semantic: string;
 };
 
-// @public
+// @public @deprecated
 export function withInteractionStates(semantic: Record<string, string>, scheme: ColorScheme): Record<string, string>;
 
 // (No @packageDocumentation comment for this package)

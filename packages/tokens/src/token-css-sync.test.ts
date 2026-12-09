@@ -71,9 +71,20 @@ describe("token CSS sync", () => {
       "--md-sys-color-surface-container-lowest",
       "--md-sys-color-outline",
       "--md-sys-state-hover-opacity",
+      "--md-sys-state-focus-opacity",
+      "--md-sys-state-pressed-opacity",
+      "--button-state-hover-opacity",
+      "--button-state-focus-opacity",
+      "--button-state-pressed-opacity",
     ]) {
       expect(cssVars.has(m3Var)).toBe(true);
     }
+
+    expect(semanticCss).toContain("@deprecated");
+    const rootDecls = declarationsOf(semanticCss, ":root");
+    expect(rootDecls.get("--md-sys-state-hover-opacity")).toBe("0.08");
+    expect(rootDecls.get("--md-sys-state-focus-opacity")).toBe("0.1");
+    expect(rootDecls.get("--md-sys-state-pressed-opacity")).toBe("0.1");
   });
 
   it("semantic.dark keys and canonical --md-sys-color-* exist in generated .dark CSS", () => {

@@ -374,30 +374,33 @@ export type ColorSwatchProps = React_2.ComponentProps<"span"> & VariantProps<typ
 export const Combobox: React_2.ForwardRefExoticComponent<ComboboxProps & React_2.RefAttributes<HTMLInputElement | HTMLButtonElement>>;
 
 // @public
-export const ComboboxAsync: React_2.ForwardRefExoticComponent<ComboboxAsyncProps & React_2.RefAttributes<HTMLInputElement>>;
+export const ComboboxAsync: React_2.ForwardRefExoticComponent<ComboboxAsyncProps & React_2.RefAttributes<HTMLInputElement | HTMLButtonElement>>;
 
 // @public (undocumented)
 export type ComboboxAsyncProps = {
     loadOptions: (query: string, signal: AbortSignal) => Promise<(ComboboxOption | string)[]>;
     value?: ComboboxOption | string | null;
+    valueLabel?: React.ReactNode;
     onChange?: (option: ComboboxOption | null) => void;
     placeholder?: string;
+    searchPlaceholder?: string;
     minChars?: number;
     debounce?: number;
     emptyText?: string;
     errorText?: string;
     locale?: string;
+    trigger?: "button" | "input";
     disabled?: boolean;
     className?: string;
     id?: string;
     "aria-label"?: string;
     "aria-invalid"?: boolean;
     "aria-describedby"?: string;
-    size?: "lg" | "md" | "sm";
+    size?: "default" | "lg" | "md" | "sm" | "touch";
     name?: string;
     "data-testid"?: string;
-    onBlur?: React.FocusEventHandler<HTMLInputElement>;
-    onFocus?: React.FocusEventHandler<HTMLInputElement>;
+    onBlur?: React.FocusEventHandler<HTMLInputElement | HTMLButtonElement>;
+    onFocus?: React.FocusEventHandler<HTMLInputElement | HTMLButtonElement>;
 };
 
 // @public (undocumented)

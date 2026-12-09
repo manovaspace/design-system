@@ -103,6 +103,11 @@ export const RevealOnScrollStory: Story = {
       <div className="h-32" />
     </div>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const el = canvas.getByText(/Scroll down to reveal/).closest("div");
+    await waitFor(() => expect(el && getComputedStyle(el).opacity).toBe("1"));
+  },
 };
 
 export const StaggeredListStory: Story = {

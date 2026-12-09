@@ -6,6 +6,7 @@ describe("fieldControlVariants", () => {
   it("applies default size, state, and adornment classes", () => {
     const classes = fieldControlVariants();
     expect(classes).toContain("h-10");
+    expect(classes).toContain("max-lg:min-h-11");
     expect(classes).toContain("ps-3");
     expect(classes).toContain("pe-3");
     expect(classes).toContain(
@@ -23,6 +24,7 @@ describe("fieldControlVariants", () => {
     const classes = fieldControlVariants({ size: "touch" });
     expect(classes).toContain("h-11");
     expect(classes).not.toContain("h-10");
+    expect(classes).not.toContain("max-lg:min-h-11");
   });
 
   it("supports invalid, disabled, and readonly states", () => {

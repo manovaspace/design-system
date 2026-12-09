@@ -475,8 +475,10 @@ describe("AmountInput", () => {
     expect(input.className).toContain("min-h-11");
 
     rerender(<AmountInput size="default" />);
-    expect(control?.className).toContain("h-10");
-    expect(control?.className).not.toContain("h-11");
+    const controlTokens = control?.className.split(/\s+/) ?? [];
+    expect(controlTokens).toContain("h-10");
+    expect(controlTokens).toContain("max-lg:min-h-11");
+    expect(controlTokens).not.toContain("h-11");
     expect(input.className).toContain("h-full");
     expect(input.className).not.toContain("min-h-11");
   });

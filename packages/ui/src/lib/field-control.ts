@@ -9,7 +9,7 @@ export const fieldControlVariants = cva(
   {
     variants: {
       size: {
-        default: "h-10",
+        default: "h-10 max-lg:min-h-11",
         touch: "h-11",
       },
       state: {

@@ -378,6 +378,10 @@
     --ui-row-gutter: 1rem;
   }
 
+  .ui-row:not([data-has-leading]) {
+    padding-block: 0.75rem;
+  }
+
   .ui-row:not(:last-child):not([data-has-leading]) {
     border-block-end: 1px solid var(--row-divider);
   }

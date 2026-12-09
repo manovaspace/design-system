@@ -7,6 +7,8 @@ import { mergeConfig } from "vite";
 const storybookDir = path.dirname(fileURLToPath(import.meta.url));
 const packagesDir = path.resolve(storybookDir, "../../../packages");
 
+const storybookRefs = parseStorybookRefs(process.env.STORYBOOK_REFS);
+
 const config: StorybookConfig = {
   stories: [
     "../../../packages/ui/src/**/*.stories.@(ts|tsx)",
@@ -28,15 +30,9 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-mcp"),
   ],
 
-  // Production builds compose the product Storybooks (for example Falak) into
-  // one site. Dev and plain builds leave this unset, so no ref is configured.
-  ...(process.env.STORYBOOK_FALAK_URL
-    ? {
-        refs: {
-          falak: { title: "Falak", url: process.env.STORYBOOK_FALAK_URL },
-        },
-      }
-    : {}),
+  // Production builds can compose external product Storybooks via STORYBOOK_REFS
+  // (JSON map of ref id to { title?, url }). Dev and plain builds leave this unset.
+  ...(storybookRefs ? { refs: storybookRefs } : {}),
 
   framework: {
     name: getAbsolutePath("@storybook/react-vite"),
@@ -90,4 +86,34 @@ function getAbsolutePath(value: string): string {
   return path.dirname(
     fileURLToPath(import.meta.resolve(`${value}/package.json`)),
   );
+}
+
+type StorybookRefEntry = { title: string; url: string };
+
+function parseStorybookRefs(
+  raw: string | undefined,
+): Record<string, StorybookRefEntry> | undefined {
+  if (!raw?.trim()) return undefined;
+  const parsed: unknown = JSON.parse(raw);
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    throw new Error(
+      "STORYBOOK_REFS must be a JSON object mapping id to { title?, url }",
+    );
+  }
+  const refs: Record<string, StorybookRefEntry> = {};
+  for (const [key, value] of Object.entries(parsed)) {
+    if (
+      typeof value !== "object" ||
+      value === null ||
+      typeof (value as { url?: unknown }).url !== "string"
+    ) {
+      throw new Error(`STORYBOOK_REFS["${key}"] must have a string url`);
+    }
+    const entry = value as { title?: unknown; url: string };
+    refs[key] = {
+      title: typeof entry.title === "string" ? entry.title : key,
+      url: entry.url,
+    };
+  }
+  return Object.keys(refs).length > 0 ? refs : undefined;
 }

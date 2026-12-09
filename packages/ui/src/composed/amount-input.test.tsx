@@ -463,4 +463,111 @@ describe("AmountInput", () => {
     expect(handleChange).toHaveBeenLastCalledWith(null);
     expect(input.value).toBe("");
   });
+
+  it("sets min-h-11 on the focusable input at size='touch' and keeps default 40 px height otherwise", () => {
+    const { container, rerender } = render(<AmountInput size="touch" />);
+    const control = container.querySelector(
+      '[data-slot="amount-input-control"]',
+    );
+    const input = screen.getByRole("textbox");
+
+    expect(control?.className).toContain("h-11");
+    expect(input.className).toContain("min-h-11");
+
+    rerender(<AmountInput size="default" />);
+    expect(control?.className).toContain("h-10");
+    expect(control?.className).not.toContain("h-11");
+    expect(input.className).toContain("h-full");
+    expect(input.className).not.toContain("min-h-11");
+  });
+
+  it("formats and copies huge numbers (>= 1e21) without exponent notation", () => {
+    const { rerender } = render(
+      <AmountInput value={1e21} locale="en" unit="USD" />,
+    );
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    expect(input.value).toBe("1,000,000,000,000,000,000,000");
+
+    const setData = vi.fn();
+    input.setSelectionRange(0, 0);
+    fireEvent(
+      input,
+      createEvent.copy(input, {
+        clipboardData: { setData },
+      }),
+    );
+    expect(setData).toHaveBeenLastCalledWith(
+      "text/plain",
+      "1000000000000000000000",
+    );
+
+    rerender(<AmountInput value={-1e21} locale="en" unit="USD" />);
+    expect(input.value).toBe("-1,000,000,000,000,000,000,000");
+    input.setSelectionRange(0, 0);
+    fireEvent(
+      input,
+      createEvent.copy(input, {
+        clipboardData: { setData },
+      }),
+    );
+    expect(setData).toHaveBeenLastCalledWith(
+      "text/plain",
+      "-1000000000000000000000",
+    );
+  });
+
+  it("handles huge quick presets (>= 1e21) in digits mode without exponent notation", () => {
+    const handleChange = vi.fn();
+    const handleValueChange = vi.fn();
+    render(
+      <AmountInput
+        mode="digits"
+        locale="en"
+        unit="IRR"
+        quick={[1e21]}
+        onChange={handleChange}
+        onValueChange={handleValueChange}
+      />,
+    );
+
+    const chip = screen.getByRole("button", {
+      name: "1,000,000,000,000,000,000,000 IRR",
+    });
+    expect(chip.getAttribute("data-selected")).toBeNull();
+
+    fireEvent.click(chip);
+    expect(handleValueChange).toHaveBeenCalledWith("1000000000000000000000");
+    expect(handleChange).not.toHaveBeenCalled();
+
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    expect(input.value).toBe("1,000,000,000,000,000,000,000");
+    expect(chip.getAttribute("data-selected")).toBe("true");
+  });
+
+  it("matches controlled huge digit string against huge quick preset and keeps arbitrary-length digits exact", () => {
+    const handleValueChange = vi.fn();
+    render(
+      <AmountInput
+        mode="digits"
+        locale="en"
+        unit="IRR"
+        value="1000000000000000000000"
+        quick={[1e21]}
+        onValueChange={handleValueChange}
+      />,
+    );
+
+    const chip = screen.getByRole("button", {
+      name: "1,000,000,000,000,000,000,000 IRR",
+    });
+    expect(chip.getAttribute("data-selected")).toBe("true");
+
+    const input = screen.getByRole("textbox") as HTMLInputElement;
+    fireEvent.change(input, {
+      target: { value: "1234567890123456789012345" },
+    });
+    expect(handleValueChange).toHaveBeenLastCalledWith(
+      "1234567890123456789012345",
+    );
+  });
 });

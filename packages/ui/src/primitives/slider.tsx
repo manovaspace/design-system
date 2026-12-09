@@ -12,6 +12,8 @@ function Slider({
   value,
   min = 0,
   max = 100,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   ...props
 }: React.ComponentProps<typeof SliderPrimitive.Root>) {
   const _values = React.useMemo(
@@ -50,14 +52,22 @@ function Slider({
           )}
         />
       </SliderPrimitive.Track>
-      {Array.from({ length: _values.length }, (_, index) => (
-        <SliderPrimitive.Thumb
-          data-slot="slider-thumb"
-          // biome-ignore lint/suspicious/noArrayIndexKey: thumb count matches value array length
-          key={index}
-          className="block size-4 shrink-0 rounded-full border border-primary bg-white shadow-sm ring-ring/50 transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
-        />
-      ))}
+      {Array.from({ length: _values.length }, (_, index) => {
+        const thumbAriaLabel =
+          ariaLabel && _values.length > 1
+            ? `${ariaLabel} (${index + 1})`
+            : ariaLabel;
+        return (
+          <SliderPrimitive.Thumb
+            data-slot="slider-thumb"
+            // biome-ignore lint/suspicious/noArrayIndexKey: thumb count matches value array length
+            key={index}
+            aria-label={thumbAriaLabel}
+            aria-labelledby={ariaLabelledBy}
+            className="block size-4 shrink-0 rounded-full border border-primary bg-white shadow-sm ring-ring/50 transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
+          />
+        );
+      })}
     </SliderPrimitive.Root>
   );
 }

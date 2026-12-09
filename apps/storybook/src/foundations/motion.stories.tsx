@@ -22,6 +22,7 @@ import {
 } from "@manovaspace/ui/motion";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { motion } from "framer-motion";
+import { expect, waitFor, within } from "storybook/test";
 
 const meta = {
   title: "Foundations/Motion",
@@ -60,8 +61,6 @@ export const ScaleTokens: Story = {
 };
 
 export const FadeInStory: Story = {
-  // a11y debt: color-contrast — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
   name: "FadeIn",
   render: () => (
     <FadeIn className="rounded-lg border bg-card p-6">
@@ -70,11 +69,14 @@ export const FadeInStory: Story = {
       </p>
     </FadeIn>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const el = canvas.getByText(/Fade \+ slight rise/).closest("div");
+    await waitFor(() => expect(el && getComputedStyle(el).opacity).toBe("1"));
+  },
 };
 
 export const SlideUpStory: Story = {
-  // a11y debt: color-contrast — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
   name: "SlideUp",
   render: () => (
     <SlideUp className="rounded-lg border bg-card p-6">
@@ -83,11 +85,14 @@ export const SlideUpStory: Story = {
       </p>
     </SlideUp>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const el = canvas.getByText(/Stronger vertical offset/).closest("div");
+    await waitFor(() => expect(el && getComputedStyle(el).opacity).toBe("1"));
+  },
 };
 
 export const RevealOnScrollStory: Story = {
-  // a11y debt: color-contrast — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
   name: "RevealOnScroll",
   render: () => (
     <div className="h-64 overflow-y-auto rounded-lg border p-4">
@@ -101,8 +106,6 @@ export const RevealOnScrollStory: Story = {
 };
 
 export const StaggeredListStory: Story = {
-  // a11y debt: color-contrast — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
   name: "Staggered list",
   render: () => (
     <div className="grid max-w-md grid-cols-2 gap-3">
@@ -119,11 +122,14 @@ export const StaggeredListStory: Story = {
       ))}
     </div>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const last = canvas.getByText("Delta");
+    await waitFor(() => expect(getComputedStyle(last).opacity).toBe("1"));
+  },
 };
 
 export const MotionVsCssStory: Story = {
-  // a11y debt: color-contrast — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
   name: "Framer vs CSS",
   render: () => (
     <div className="flex flex-wrap gap-6">
@@ -153,6 +159,13 @@ export const MotionVsCssStory: Story = {
       </Dialog>
     </div>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const card = canvas.getByText("FadeIn on mount").closest("div");
+    await waitFor(() =>
+      expect(card && getComputedStyle(card).opacity).toBe("1"),
+    );
+  },
 };
 
 export const ReducedMotionNote: Story = {

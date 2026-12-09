@@ -17,8 +17,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Touch: Story = {
-  // a11y debt: aria-hidden-focus — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
   render: () => (
     <div className="flex items-center gap-3">
       <Select>
@@ -49,5 +47,6 @@ export const Touch: Story = {
     const option = await body.findByRole("option", { name: "Option B" });
     await userEvent.click(option);
     await waitFor(() => expect(trigger.textContent).toContain("Option B"));
+    await waitFor(() => expect(body.queryByRole("listbox")).toBeNull());
   },
 };

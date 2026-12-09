@@ -219,4 +219,16 @@ describe("Input", () => {
       "h-11",
     );
   });
+
+  it("marks addon wrapper aria-disabled when disabled", () => {
+    const { container } = render(
+      <Input
+        disabled
+        aria-label="Disabled currency"
+        endAddon={<span>IRR</span>}
+      />,
+    );
+    const root = container.querySelector('[data-slot="input-root"]');
+    expect(root?.getAttribute("aria-disabled")).toBe("true");
+  });
 });

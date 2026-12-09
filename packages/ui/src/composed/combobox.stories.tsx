@@ -251,8 +251,6 @@ const pantryItemsFa = [
 ];
 
 export const ButtonTrigger: Story = {
-  // a11y debt: button-name — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
   render: () => {
     const [val, setVal] = useState("olive-oil");
     return (
@@ -262,6 +260,7 @@ export const ButtonTrigger: Story = {
           options={pantryItems}
           value={val}
           onChange={setVal}
+          aria-label="Choose an item"
           placeholder="Choose an item…"
           searchPlaceholder="Search pantry…"
           locale="en-US"
@@ -275,8 +274,6 @@ export const ButtonTrigger: Story = {
 };
 
 export const ButtonTriggerRtl: Story = {
-  // a11y debt: button-name — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
   render: () => {
     const [val, setVal] = useState("");
     return (
@@ -286,6 +283,7 @@ export const ButtonTriggerRtl: Story = {
           options={pantryItemsFa}
           value={val}
           onChange={setVal}
+          aria-label="انتخاب قلم"
           placeholder="یک قلم انتخاب کنید…"
           searchPlaceholder="جست‌وجوی انبار…"
         />

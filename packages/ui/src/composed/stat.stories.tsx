@@ -15,8 +15,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  // a11y debt: color-contrast — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
   args: {
     label: "کل درآمد",
     value: 125000000,
@@ -30,8 +28,6 @@ export const Default: Story = {
 };
 
 export const NegativeTrend: Story = {
-  // a11y debt: color-contrast — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
   args: {
     label: "کاربران فعال روزانه",
     value: 4820,
@@ -58,8 +54,6 @@ export const NeutralTrend: Story = {
 };
 
 export const EnglishLocale: Story = {
-  // a11y debt: color-contrast — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
   args: {
     label: "Total Revenue",
     value: "$142,500.00",
@@ -74,8 +68,6 @@ export const EnglishLocale: Story = {
 };
 
 export const MetricGrid: Story = {
-  // a11y debt: color-contrast — tracked, fix in follow-up
-  parameters: { a11y: { test: "todo" } },
   args: { label: "فروش ماهانه", value: 89400000 },
   render: () => (
     <div className="grid w-full max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3">

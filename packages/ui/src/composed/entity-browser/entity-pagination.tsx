@@ -21,6 +21,8 @@ export interface EntityPaginationProps {
   locale?: string;
 }
 
+const PAGINATION_BUTTON_CLASS = "min-h-11 min-w-11 md:min-h-8 md:min-w-0";
+
 export function EntityPagination({
   page,
   totalPages,
@@ -51,6 +53,7 @@ export function EntityPagination({
         type="button"
         variant="outline"
         size="sm"
+        className={PAGINATION_BUTTON_CLASS}
         disabled={safePage <= 1}
         onClick={() => onPageChange(Math.max(1, safePage - 1))}
       >
@@ -65,6 +68,7 @@ export function EntityPagination({
         type="button"
         variant="outline"
         size="sm"
+        className={PAGINATION_BUTTON_CLASS}
         disabled={safePage >= safeTotalPages}
         onClick={() => onPageChange(Math.min(safeTotalPages, safePage + 1))}
       >

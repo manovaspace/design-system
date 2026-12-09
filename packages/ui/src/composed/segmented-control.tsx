@@ -34,8 +34,8 @@ const sizeClasses = {
     icon: "[&_svg]:size-4",
   },
   lg: {
-    container: "h-11 p-1.5 text-base rounded-xl gap-1.5",
-    option: "h-8 px-4 text-sm rounded-md gap-2",
+    container: "min-h-11 p-1 text-base rounded-xl gap-1",
+    option: "min-h-11 px-4 text-sm rounded-lg gap-2",
     icon: "[&_svg]:size-4",
   },
 } as const;
@@ -139,6 +139,8 @@ export function SegmentedControl({
     ? selectedValue
     : enabledOptions[0]?.value;
 
+  const isFullWidth = /\bw-full\b/.test(className ?? "");
+
   return (
     <div
       role="radiogroup"
@@ -147,6 +149,7 @@ export function SegmentedControl({
       dir={isRtl ? "rtl" : "ltr"}
       className={cn(
         "inline-flex items-center bg-muted text-muted-foreground border border-border/50 select-none",
+        isFullWidth && "flex",
         sizeStyle.container,
         disabled && "opacity-50 pointer-events-none",
         className,
@@ -180,7 +183,7 @@ export function SegmentedControl({
             onClick={() => selectOption(option.value)}
             onKeyDown={(e) => handleKeyDown(e, option.value)}
             className={cn(
-              "relative inline-flex items-center justify-center font-medium whitespace-nowrap transition-all outline-hidden cursor-pointer focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 active:[transform:var(--press)]",
+              "relative inline-flex flex-1 items-center justify-center font-medium whitespace-nowrap transition-all outline-hidden cursor-pointer focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 active:[transform:var(--press)]",
               sizeStyle.option,
               sizeStyle.icon,
               isSelected

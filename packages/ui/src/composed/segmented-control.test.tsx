@@ -248,15 +248,37 @@ describe("SegmentedControl", () => {
     expect(monthRadio.getAttribute("tabindex")).toBe("-1");
   });
 
-  it("supports size variants", () => {
-    const { container: smContainer } = render(
+  it("supports size variants with a 44px touch target on lg", () => {
+    const { unmount } = render(
       <SegmentedControl options={testOptions} size="sm" />,
     );
-    expect(smContainer.firstChild).toHaveProperty("className");
-
-    const { container: lgContainer } = render(
-      <SegmentedControl options={testOptions} size="lg" />,
+    const smGroup = screen.getByRole("radiogroup");
+    expect(smGroup.className).toContain("h-8");
+    expect(screen.getByRole("radio", { name: "Day" }).className).toContain(
+      "h-7",
     );
-    expect(lgContainer.firstChild).toHaveProperty("className");
+    unmount();
+
+    render(<SegmentedControl options={testOptions} size="lg" />);
+    const lgGroup = screen.getByRole("radiogroup");
+    expect(lgGroup.className).toContain("min-h-11");
+    expect(lgGroup.className.split(/\s+/)).not.toContain("h-11");
+    for (const radio of screen.getAllByRole("radio")) {
+      expect(radio.className).toContain("min-h-11");
+    }
+  });
+
+  it("stretches options evenly when w-full or custom width is provided", () => {
+    render(<SegmentedControl options={testOptions} className="w-full" />);
+
+    const group = screen.getByRole("radiogroup");
+    const groupClasses = group.className.split(/\s+/);
+    expect(groupClasses).toContain("flex");
+    expect(groupClasses).not.toContain("inline-flex");
+    expect(groupClasses).toContain("w-full");
+
+    for (const radio of screen.getAllByRole("radio")) {
+      expect(radio.className.split(/\s+/)).toContain("flex-1");
+    }
   });
 });

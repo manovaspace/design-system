@@ -6,8 +6,7 @@ import {
   useState,
 } from "react";
 import type { Calendar, Locale } from "react-date-object";
-import gregorian from "react-date-object/calendars/gregorian";
-import { DateObject } from "react-multi-date-picker";
+import { DateObject, gregorian } from "../lib/date-object-interop.js";
 
 /**
  * Internal keyboard support for the calendar rendered by react-multi-date-picker.

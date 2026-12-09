@@ -1,14 +1,18 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import gregorian from "react-date-object/calendars/gregorian";
-import persian from "react-date-object/calendars/persian";
-import gregorianEn from "react-date-object/locales/gregorian_en";
-import persianFa from "react-date-object/locales/persian_fa";
-import DatePicker, { DateObject } from "react-multi-date-picker";
+import DatePickerImport from "react-multi-date-picker";
 import { Button } from "../button.js";
 import { CalendarIcon } from "../icons.js";
 import { Input } from "../input.js";
+import {
+  DateObject,
+  gregorian,
+  gregorianEn,
+  persian,
+  persianFa,
+  unwrapDefault,
+} from "../lib/date-object-interop.js";
 import { cn } from "../lib/utils.js";
 import { useLocalePreference } from "../locale-preference.js";
 import { Popover, PopoverContent, PopoverTrigger } from "../popover.js";
@@ -16,6 +20,8 @@ import {
   describeCalendarDay,
   useCalendarKeyboard,
 } from "./use-calendar-keyboard.js";
+
+const DatePicker = unwrapDefault(DatePickerImport);
 
 /** @experimental */
 export type DateTimePickerProps = {

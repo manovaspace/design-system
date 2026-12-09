@@ -1,9 +1,7 @@
 "use client";
 
 import { type KeyboardEvent, useEffect, useRef } from "react";
-import DateObject from "react-date-object";
-import gregorian from "react-date-object/calendars/gregorian";
-import persian from "react-date-object/calendars/persian";
+import { DateObject, gregorian, persian } from "../lib/date-object-interop.js";
 import { persianizeDigits } from "../lib/persian.js";
 import { cn } from "../lib/utils.js";
 

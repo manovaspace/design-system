@@ -48,8 +48,10 @@ describe("PickerTrigger", () => {
   it("supports default (h-10) and touch (h-11) sizes", () => {
     const { rerender } = render(<PickerTrigger placeholder="Pick" />);
     const button = screen.getByRole("button", { name: "Pick" });
-    expect(button.className).toContain("h-10");
-    expect(button.className).not.toContain("h-11");
+    const defaultTokens = button.className.split(/\s+/);
+    expect(defaultTokens).toContain("h-10");
+    expect(defaultTokens).toContain("max-lg:min-h-11");
+    expect(defaultTokens).not.toContain("h-11");
 
     rerender(<PickerTrigger placeholder="Pick" size="touch" />);
     expect(button.className).toContain("h-11");

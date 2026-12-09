@@ -73,6 +73,55 @@ describe("buttonVariants", () => {
     expect(button.className).toContain("size-11");
   });
 
+  it.each([
+    ["default", "h-9"],
+    ["sm", "h-8"],
+    ["lg", "h-10"],
+  ] as const)(
+    "size=%s keeps desktop height (%s) and enforces 44 px min-height below lg",
+    (size, desktopHeight) => {
+      const classes = buttonVariants({ size });
+      expect(classes).toContain(desktopHeight);
+      expect(classes).toContain("max-lg:min-h-11");
+    },
+  );
+
+  it.each([
+    ["icon", "size-9"],
+    ["icon-sm", "size-8"],
+    ["icon-lg", "size-10"],
+  ] as const)(
+    "size=%s keeps desktop size (%s) and enforces 44 px min-height and min-width below lg",
+    (size, desktopSize) => {
+      const classes = buttonVariants({ size });
+      expect(classes).toContain(desktopSize);
+      expect(classes).toContain("max-lg:min-h-11");
+      expect(classes).toContain("max-lg:min-w-11");
+    },
+  );
+
+  it.each([
+    ["xs", "h-6"],
+    ["icon-xs", "size-6"],
+  ] as const)(
+    "size=%s stays compact without responsive 44 px touch override",
+    (size, compactClass) => {
+      const classes = buttonVariants({ size });
+      expect(classes).toContain(compactClass);
+      expect(classes).not.toContain("max-lg:min-h-11");
+      expect(classes).not.toContain("max-lg:min-w-11");
+    },
+  );
+
+  it.each(["touch", "icon-touch"] as const)(
+    "size=%s is always 44 px without max-lg override",
+    (size) => {
+      const classes = buttonVariants({ size });
+      expect(classes).not.toContain("max-lg:min-h-11");
+      expect(classes).not.toContain("max-lg:min-w-11");
+    },
+  );
+
   it("uses M3 neutral disabled tokens (12% container, 38% content) instead of opacity dimming", () => {
     const def = buttonVariants({ variant: "default" });
     expect(def).toContain("disabled:bg-foreground/12");

@@ -187,8 +187,10 @@ describe("Input", () => {
   it("keeps default height when size is default or unset", () => {
     render(<Input placeholder="Default height" size="default" />);
     const input = screen.getByPlaceholderText("Default height");
-    expect(input.className).toContain("h-10");
-    expect(input.className).not.toContain("h-11");
+    const tokens = input.className.split(/\s+/);
+    expect(tokens).toContain("h-10");
+    expect(tokens).toContain("max-lg:min-h-11");
+    expect(tokens).not.toContain("h-11");
     expect(input.hasAttribute("size")).toBe(false);
   });
 

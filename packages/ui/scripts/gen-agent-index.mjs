@@ -65,8 +65,7 @@ const PINNED_DETAIL_NAMES = [
 ];
 
 const HEADER = [
-  "# @manovaspace/ui agent index — https://ui.manova.space (`o audit usage SYMBOL`)",
-  "# Names|kind|purpose|props|path — @ui=@manovaspace/ui",
+  "# @manovaspace/ui (`o audit usage`) @ui=@manovaspace/ui — Names|kind|purpose|props|path",
 ];
 
 function readFile(file) {

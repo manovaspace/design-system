@@ -30,6 +30,11 @@ export {
 export {
   ConfirmDialog,
   type ConfirmDialogProps,
+  type ConfirmFn,
+  type ConfirmOptions,
+  ConfirmProvider,
+  type ConfirmProviderProps,
+  useConfirm,
 } from "./confirm-dialog.js";
 export {
   CopyableMoney,

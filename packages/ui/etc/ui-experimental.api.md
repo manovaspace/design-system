@@ -57,6 +57,28 @@ export type CollapsibleContentProps = ComponentProps<typeof CollapsibleContent_2
 // @public (undocumented)
 export function CollapsibleTrigger(input: React.ComponentProps<typeof Collapsible_2.CollapsibleTrigger>): React_2.JSX.Element;
 
+// @public (undocumented)
+export type ConfirmFn = (options: ConfirmOptions) => Promise<boolean>;
+
+// @public (undocumented)
+export type ConfirmOptions = {
+    title: React_2.ReactNode;
+    description?: React_2.ReactNode;
+    confirmLabel?: React_2.ReactNode;
+    cancelLabel?: React_2.ReactNode;
+    variant?: "default" | "destructive" | "warning";
+    icon?: React_2.ReactNode;
+    returnFocus?: HTMLElement | React_2.RefObject<HTMLElement | null> | boolean | null;
+};
+
+// @public
+export function ConfirmProvider(input: ConfirmProviderProps): React_2.JSX.Element;
+
+// @public (undocumented)
+export type ConfirmProviderProps = {
+    children: React_2.ReactNode;
+};
+
 // @public
 export function CopyableMoney(input: CopyableMoneyProps): React_2.JSX.Element;
 
@@ -722,6 +744,9 @@ export function TooltipProvider(props: React_2.ComponentProps<typeof TooltipProv
 //
 // @public (undocumented)
 export function TooltipTrigger(props: React_2.ComponentProps<typeof TooltipTrigger_2>): React_2.JSX.Element;
+
+// @public
+export function useConfirm(): ConfirmFn;
 
 // @public (undocumented)
 export const useFormField: () => {

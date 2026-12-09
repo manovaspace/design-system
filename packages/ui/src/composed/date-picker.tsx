@@ -2,11 +2,7 @@
 
 import { type KeyboardEvent, type MouseEvent, useId, useState } from "react";
 import type { Calendar, Locale } from "react-date-object";
-import gregorian from "react-date-object/calendars/gregorian";
-import persian from "react-date-object/calendars/persian";
-import gregorianEn from "react-date-object/locales/gregorian_en";
-import persianFa from "react-date-object/locales/persian_fa";
-import DatePickerPrimitive, { DateObject } from "react-multi-date-picker";
+import DatePickerPrimitiveImport from "react-multi-date-picker";
 import { Button } from "../button.js";
 import {
   CalendarIcon,
@@ -14,6 +10,14 @@ import {
   ChevronRightIcon,
   XMarkIcon,
 } from "../icons.js";
+import {
+  DateObject,
+  gregorian,
+  gregorianEn,
+  persian,
+  persianFa,
+  unwrapDefault,
+} from "../lib/date-object-interop.js";
 import {
   fieldControlVariants,
   resolveFieldState,
@@ -25,6 +29,8 @@ import {
   describeCalendarDay,
   useCalendarKeyboard,
 } from "./use-calendar-keyboard.js";
+
+const DatePickerPrimitive = unwrapDefault(DatePickerPrimitiveImport);
 
 /** @experimental */
 export type DatePickerProps = {

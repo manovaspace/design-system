@@ -91,6 +91,17 @@ function formatDigits(digits: string, isFa: boolean): string {
 }
 
 /**
+ * Converts a finite number's truncated integer magnitude to an ASCII digit string
+ * without scientific/exponent notation (e.g. `1e21` -> `"1000000000000000000000"`).
+ */
+function numberToAbsDigits(num: number): string {
+  if (!Number.isFinite(num)) {
+    return "";
+  }
+  return BigInt(Math.abs(Math.trunc(num))).toString();
+}
+
+/**
  * Formats a numeric amount with thousands separator and locale digits.
  */
 function formatAmount(num: number | null | undefined, isFa: boolean): string {
@@ -98,7 +109,7 @@ function formatAmount(num: number | null | undefined, isFa: boolean): string {
     return "";
   }
   const isNegative = num < 0;
-  const digits = formatDigits(Math.abs(Math.trunc(num)).toString(), isFa);
+  const digits = formatDigits(numberToAbsDigits(num), isFa);
   return isNegative ? `-${digits}` : digits;
 }
 
@@ -206,7 +217,7 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(
       typeof rawCurrentValue === "string"
         ? sanitizeIntegerInput(rawCurrentValue)
         : rawCurrentValue != null && Number.isFinite(rawCurrentValue)
-          ? Math.abs(Math.trunc(rawCurrentValue)).toString()
+          ? numberToAbsDigits(rawCurrentValue)
           : "";
 
     const isNegativeNumber =
@@ -403,8 +414,8 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(
     };
 
     const handleSelectQuick = (q: number) => {
-      if (disabled) return;
-      const qDigits = Math.abs(Math.trunc(q)).toString();
+      if (disabled || !Number.isFinite(q)) return;
+      const qDigits = numberToAbsDigits(q);
       if (!isControlled) {
         setUncontrolledValue(isDigitsMode ? qDigits : q);
       }
@@ -427,7 +438,7 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(
       const plain =
         start === end || !selection
           ? isNegativeNumber && rawCurrentValue != null
-            ? String(rawCurrentValue)
+            ? `-${currentDigits}`
             : currentDigits
           : isNegativeNumber && start === 0
             ? `-${sanitizeIntegerInput(selection)}`
@@ -496,7 +507,10 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(
             onChange={handleInputChange}
             onKeyDown={handleKeyDown}
             onCopy={handleCopy}
-            className="h-full w-full min-w-0 bg-transparent border-0 p-0 text-start font-[family-name:var(--font-data)] tracking-[-0.02em] shadow-none outline-hidden focus:outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed selection:bg-primary selection:text-primary-foreground"
+            className={cn(
+              "h-full w-full min-w-0 bg-transparent border-0 p-0 text-start font-[family-name:var(--font-data)] tracking-[-0.02em] shadow-none outline-hidden focus:outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed selection:bg-primary selection:text-primary-foreground",
+              size === "touch" && "min-h-11",
+            )}
             {...props}
           />
           {resolvedUnit ? (
@@ -536,12 +550,13 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(
             className="flex flex-wrap items-center gap-1.5 pt-0.5"
           >
             {quick.map((q) => {
+              const qDigits = numberToAbsDigits(q);
               const chipLabel = isFa
                 ? shortAmount(q)
                 : `${formatAmount(q, false)} ${resolvedUnit}`.trim();
               const isSelected =
                 typeof rawCurrentValue === "string"
-                  ? currentDigits === Math.abs(Math.trunc(q)).toString()
+                  ? qDigits !== "" && currentDigits === qDigits
                   : rawCurrentValue === q;
               return (
                 <button

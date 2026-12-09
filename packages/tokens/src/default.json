@@ -3156,6 +3156,71 @@
             "cssVarValue": "var(--md-sys-color-surface-container-hover)"
           }
         }
+      },
+      "brand-dark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0.243137, 0.658824],
+          "hex": "#003ea8"
+        },
+        "$type": "color",
+        "$extensions": {
+          "org.manovaspace.tokens": {
+            "cssVarValue": "var(--md-sys-color-on-primary-container)"
+          }
+        }
+      },
+      "brand-soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.858824, 0.882353, 1],
+          "hex": "#dbe1ff"
+        },
+        "$type": "color",
+        "$extensions": {
+          "org.manovaspace.tokens": {
+            "cssVarValue": "var(--md-sys-color-primary-container)"
+          }
+        }
+      },
+      "line-strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.454902, 0.470588, 0.470588],
+          "hex": "#747878"
+        },
+        "$type": "color",
+        "$extensions": {
+          "org.manovaspace.tokens": {
+            "cssVarValue": "var(--md-sys-color-outline)"
+          }
+        }
+      },
+      "faint": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.454902, 0.470588, 0.470588],
+          "hex": "#747878"
+        },
+        "$type": "color",
+        "$extensions": {
+          "org.manovaspace.tokens": {
+            "cssVarValue": "var(--md-sys-color-outline)"
+          }
+        }
+      },
+      "danger-ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.576471, 0, 0.043137],
+          "hex": "#93000b"
+        },
+        "$type": "color",
+        "$extensions": {
+          "org.manovaspace.tokens": {
+            "cssVarValue": "var(--md-sys-color-on-error-container)"
+          }
+        }
       }
     }
   },

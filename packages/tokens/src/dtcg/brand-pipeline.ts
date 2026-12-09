@@ -230,6 +230,7 @@ export function buildComponentCssVars(): Record<string, string> {
  */
 export function resolvedBrandTokensToCss(
   resolved: ResolvedBrandTokens,
+  options?: { layer?: string },
 ): string {
   const defaultContrast = resolved.config.contrast;
   const lightDefault = resolved.schemes.light[defaultContrast];
@@ -274,7 +275,16 @@ export function resolvedBrandTokensToCss(
     );
   }
 
-  return `${blocks.join("\n\n")}\n`;
+  const css = `${blocks.join("\n\n")}\n`;
+  if (options?.layer) {
+    const indented = css
+      .trimEnd()
+      .split("\n")
+      .map((line) => (line ? `  ${line}` : ""))
+      .join("\n");
+    return `@layer ${options.layer} {\n${indented}\n}\n`;
+  }
+  return css;
 }
 
 /**

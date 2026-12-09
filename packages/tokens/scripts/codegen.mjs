@@ -106,11 +106,20 @@ for (const [key, value] of Object.entries(legacyRaw.breakpoint)) {
 }
 radiiShadowsLines.push("}");
 
-const colorsCss = `${HEADER}${colorLines.join("\n")}\n`;
-const spacingCss = `${HEADER}${spacingLines.join("\n")}\n`;
-const typographyCss = `${HEADER}${typoLines.join("\n")}\n`;
-const radiiShadowsCss = `${HEADER}${radiiShadowsLines.join("\n")}\n`;
-const semanticCss = `${HEADER}${resolvedBrandTokensToCss(resolvedV2)}`;
+const wrapLayer = (css) => {
+  const indented = css
+    .trimEnd()
+    .split("\n")
+    .map((line) => (line ? `  ${line}` : ""))
+    .join("\n");
+  return `@layer tokens {\n${indented}\n}\n`;
+};
+
+const colorsCss = `${HEADER}${wrapLayer(colorLines.join("\n"))}`;
+const spacingCss = `${HEADER}${wrapLayer(spacingLines.join("\n"))}`;
+const typographyCss = `${HEADER}${wrapLayer(typoLines.join("\n"))}`;
+const radiiShadowsCss = `${HEADER}${wrapLayer(radiiShadowsLines.join("\n"))}`;
+const semanticCss = `${HEADER}${resolvedBrandTokensToCss(resolvedV2, { layer: "tokens" })}`;
 
 mkdirSync(cssDir, { recursive: true });
 writeFileSync(join(cssDir, "colors.css"), colorsCss);

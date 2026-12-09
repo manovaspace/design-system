@@ -806,6 +806,49 @@ function templateTypeLine(entries) {
   ].join("|");
 }
 
+function matchesPascalPrefix(name, prefix) {
+  return (
+    name.startsWith(prefix) &&
+    (name.length === prefix.length || /[A-Z]/.test(name[prefix.length]))
+  );
+}
+
+/**
+ * One type line for the Experimental area. `Name*` covers an experimental
+ * component's props/option types when a value export shares that PascalCase
+ * prefix; standalone types stay listed verbatim.
+ */
+function experimentalTypeLine(areaEntries, types) {
+  const prefixes = areaEntries
+    .filter((entry) => entry.kind !== "type" && entry.kind !== "interface")
+    .map((entry) => entry.name);
+  const minimalPrefixes = prefixes.filter(
+    (prefix) =>
+      !prefixes.some(
+        (other) => other !== prefix && matchesPascalPrefix(prefix, other),
+      ),
+  );
+  const activePrefixes = minimalPrefixes.filter((prefix) =>
+    types.some((typeEntry) => matchesPascalPrefix(typeEntry.name, prefix)),
+  );
+  if (activePrefixes.length === 0) return null;
+
+  const wildcardNames = activePrefixes.map((prefix) => `${prefix}*`);
+  const remainingNames = types
+    .filter(
+      (typeEntry) =>
+        !activePrefixes.some((prefix) =>
+          matchesPascalPrefix(typeEntry.name, prefix),
+        ),
+    )
+    .map((typeEntry) => typeEntry.name);
+  const names = [...wildcardNames, ...remainingNames].sort(compareByKey);
+
+  return [names.join(","), "type", "", "", shortPath(types[0].importPath)].join(
+    "|",
+  );
+}
+
 function render(entries, { detailNames = null } = {}) {
   const lines = [...HEADER, ""];
   const areas = new Map();
@@ -874,7 +917,11 @@ function render(entries, { detailNames = null } = {}) {
     if (types.length) {
       types.sort(compareByName);
       const wildcardLine =
-        area === "Templates" ? templateTypeLine(areaEntries) : null;
+        area === "Templates"
+          ? templateTypeLine(areaEntries)
+          : area === "Experimental"
+            ? experimentalTypeLine(areaEntries, types)
+            : null;
       lines.push(wildcardLine ?? groupLine(types, "type"));
     }
 

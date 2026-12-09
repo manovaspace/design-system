@@ -12,6 +12,15 @@ export {
   CollapsibleTrigger,
 } from "./collapsible.js";
 export {
+  ActionTile,
+  type ActionTileProps,
+} from "./composed/action-tile.js";
+export {
+  ColorSwatchPicker,
+  type ColorSwatchPickerOption,
+  type ColorSwatchPickerProps,
+} from "./composed/color-swatch-picker.js";
+export {
   type ConfirmFn,
   type ConfirmOptions,
   ConfirmProvider,
@@ -36,6 +45,10 @@ export {
   FieldDescription,
   FieldGroup,
 } from "./composed/field-feedback.js";
+export {
+  FilePickerTrigger,
+  type FilePickerTriggerProps,
+} from "./composed/file-picker-trigger.js";
 export {
   HintTooltip,
   type HintTooltipProps,
@@ -87,6 +100,14 @@ export {
   type ResponsiveSheetPresentation,
   type ResponsiveSheetProps,
 } from "./composed/responsive-sheet.js";
+export {
+  SelectableImageTile,
+  type SelectableImageTileProps,
+} from "./composed/selectable-image-tile.js";
+export {
+  SelectablePill,
+  type SelectablePillProps,
+} from "./composed/selectable-pill.js";
 export {
   WheelDatePicker,
   type WheelDatePickerProps,

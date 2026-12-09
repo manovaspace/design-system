@@ -1,6 +1,6 @@
 {
   "name": "@manovaspace/tokens",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Design tokens, semantic CSS variables, and font assets for @manovaspace/ui",
   "license": "MIT",
   "type": "module",

@@ -58,6 +58,11 @@ export const SHADCN_SEMANTIC_VAR_NAMES = [
   "destructive-hover",
   "accent-hover",
   "muted-hover",
+  "brand-dark",
+  "brand-soft",
+  "line-strong",
+  "faint",
+  "danger-ink",
 ] as const;
 
 const M3_ROLE_TO_CSS_VAR: ReadonlyArray<[keyof M3ColorRoles, string]> = [
@@ -192,6 +197,11 @@ export function resolveSemanticHexMap(
     "destructive-hover": m3.errorHover,
     "accent-hover": m3.secondaryContainerHover,
     "muted-hover": m3.surfaceContainerHover,
+    "brand-dark": m3.onPrimaryContainer,
+    "brand-soft": m3.primaryContainer,
+    "line-strong": m3.outline,
+    faint: m3.outline,
+    "danger-ink": m3.onErrorContainer,
   };
 }
 
@@ -268,5 +278,10 @@ export function buildShadcnAliasCssVars(
     "--destructive-hover": "var(--md-sys-color-error-hover)",
     "--accent-hover": "var(--md-sys-color-secondary-container-hover)",
     "--muted-hover": "var(--md-sys-color-surface-container-hover)",
+    "--brand-dark": "var(--md-sys-color-on-primary-container)",
+    "--brand-soft": "var(--md-sys-color-primary-container)",
+    "--line-strong": "var(--md-sys-color-outline)",
+    "--faint": "var(--md-sys-color-outline)",
+    "--danger-ink": "var(--md-sys-color-on-error-container)",
   };
 }

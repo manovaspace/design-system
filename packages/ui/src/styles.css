@@ -45,6 +45,11 @@
   --color-status-warning-foreground: var(--status-warning-foreground);
   --color-status-danger: var(--status-danger);
   --color-status-danger-foreground: var(--status-danger-foreground);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-soft: var(--brand-soft);
+  --color-line-strong: var(--line-strong);
+  --color-faint: var(--faint);
+  --color-danger-ink: var(--danger-ink);
   --font-data: var(--font-data);
   --font-numeric: var(--font-numeric);
   --color-mnv-primary-900: var(--mnv-primary-900);

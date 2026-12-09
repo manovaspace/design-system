@@ -23,7 +23,8 @@ function declarationsOf(css: string, selector: string): Map<string, string> {
     for (const decl of (block[1] ?? "").matchAll(
       /(--[\w-]+)\s*:\s*([^;]+);/g,
     )) {
-      if (decl[1] && decl[2]) decls.set(decl[1], decl[2].trim());
+      if (decl[1] && decl[2])
+        decls.set(decl[1], decl[2].replace(/\s+/g, " ").trim());
     }
   }
   return decls;
@@ -152,5 +153,12 @@ describe("token CSS sync", () => {
     const source = readFileSync(join(srcDir, "resolve-tokens.ts"), "utf8");
     expect(source).not.toMatch(/import[^;]*\bderiveSemanticDark\b/s);
     expect(source).not.toMatch(/import[^;]*\binvertHslLightness\b/s);
+  });
+
+  it("wraps static token CSS in @layer tokens while keeping runtime CSS unlayered", () => {
+    const semanticCss = readCss("semantic.css");
+    expect(semanticCss).toContain("@layer tokens {");
+    const runtimeCss = tokensToRuntimeCss(defaultTokens);
+    expect(runtimeCss).not.toContain("@layer");
   });
 });

@@ -617,7 +617,9 @@ export type ResolvedBrandTokens = {
 };
 
 // @public
-export function resolvedBrandTokensToCss(resolved: ResolvedBrandTokens): string;
+export function resolvedBrandTokensToCss(resolved: ResolvedBrandTokens, options?: {
+    layer?: string;
+}): string;
 
 // @public (undocumented)
 export type ResolvedSchemeTokens = {
@@ -690,7 +692,7 @@ export function scaleTokensToCssVars(scale: ScaleTokens): Record<string, string>
 export const SEMANTIC_DARK_EXCLUDE: Set<string>;
 
 // @public
-export const SHADCN_SEMANTIC_VAR_NAMES: readonly ["background", "foreground", "card", "card-foreground", "popover", "popover-foreground", "primary", "primary-foreground", "secondary", "secondary-foreground", "muted", "muted-foreground", "accent", "accent-foreground", "destructive", "destructive-foreground", "border", "input", "ring", "chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "radius", "sidebar", "sidebar-foreground", "sidebar-primary", "sidebar-primary-foreground", "sidebar-accent", "sidebar-accent-foreground", "sidebar-border", "sidebar-ring", "surface-sunken", "status-success", "status-success-foreground", "status-warning", "status-warning-foreground", "status-danger", "status-danger-foreground", "press", "color-brand", "color-brand-foreground", "rounded-field", "border-line-field", "bg-field", "motion", "ease-motion", "primary-hover", "secondary-hover", "destructive-hover", "accent-hover", "muted-hover"];
+export const SHADCN_SEMANTIC_VAR_NAMES: readonly ["background", "foreground", "card", "card-foreground", "popover", "popover-foreground", "primary", "primary-foreground", "secondary", "secondary-foreground", "muted", "muted-foreground", "accent", "accent-foreground", "destructive", "destructive-foreground", "border", "input", "ring", "chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "radius", "sidebar", "sidebar-foreground", "sidebar-primary", "sidebar-primary-foreground", "sidebar-accent", "sidebar-accent-foreground", "sidebar-border", "sidebar-ring", "surface-sunken", "status-success", "status-success-foreground", "status-warning", "status-warning-foreground", "status-danger", "status-danger-foreground", "press", "color-brand", "color-brand-foreground", "rounded-field", "border-line-field", "bg-field", "motion", "ease-motion", "primary-hover", "secondary-hover", "destructive-hover", "accent-hover", "muted-hover", "brand-dark", "brand-soft", "line-strong", "faint", "danger-ink"];
 
 // @public (undocumented)
 export const SHAPE_SCALES: readonly ShapeScale[];

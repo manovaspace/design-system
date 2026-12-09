@@ -439,6 +439,22 @@ export function buildSchemeContrastPairs(
       contrast,
     },
     {
+      pair: "input / background",
+      foreground: semanticHex.input ?? m3.outline,
+      background: m3.background,
+      level: "ui",
+      scheme,
+      contrast,
+    },
+    {
+      pair: "input / card",
+      foreground: semanticHex.input ?? m3.outline,
+      background: card,
+      level: "ui",
+      scheme,
+      contrast,
+    },
+    {
       pair: "chart-1 / card",
       foreground: m3.chart1,
       background: card,

@@ -612,5 +612,26 @@ describe("EntityBrowser suite", () => {
         screen.getByRole("button", { name: "بعدی" }).hasAttribute("disabled"),
       ).toBe(true);
     });
+
+    it("sizes prev and next buttons for 44 px touch targets below md and compact on md+", () => {
+      render(
+        <EntityPagination
+          page={2}
+          totalPages={5}
+          prevLabel="قبلی"
+          nextLabel="بعدی"
+          pageOf={({ page, total }) => `صفحه ${page} از ${total}`}
+          onPageChange={() => {}}
+        />,
+      );
+
+      for (const name of ["قبلی", "بعدی"]) {
+        const button = screen.getByRole("button", { name });
+        expect(button.className).toContain("min-h-11");
+        expect(button.className).toContain("min-w-11");
+        expect(button.className).toContain("md:min-h-8");
+        expect(button.className).toContain("md:min-w-0");
+      }
+    });
   });
 });

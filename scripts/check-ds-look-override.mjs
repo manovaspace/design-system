@@ -327,10 +327,6 @@ export const COMPOSED_LOOK_OVERRIDE_ALLOW = {
   "combobox.tsx::PopoverContent::p-1": {
     reason: "pre-existing; migrate per ADR-078",
   },
-  "confirm-dialog.tsx::AlertDialogAction::bg-destructive bg-primary hover:bg-destructive-hover hover:bg-primary-hover text-destructive-foreground text-primary-foreground":
-    {
-      reason: "pre-existing; migrate per ADR-078",
-    },
   "date-picker.tsx::Button::rounded-full text-muted-foreground": {
     reason: "pre-existing; migrate per ADR-078",
   },

@@ -73,7 +73,11 @@ describe("DatePicker", () => {
       document.querySelector(".rmdp-header-values")?.textContent ?? "";
     expect(header()).toContain("November");
 
-    fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+    const nextButton = screen.getByRole("button", { name: "Next month" });
+    expect(nextButton.className).toContain("ui-state-layer");
+    expect(nextButton.className).not.toContain("hover:bg-accent-hover");
+
+    fireEvent.click(nextButton);
     expect(header()).toContain("December");
 
     fireEvent.click(screen.getByRole("button", { name: "Previous month" }));

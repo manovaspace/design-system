@@ -25,6 +25,7 @@ export const SEMANTIC_DARK_EXCLUDE = new Set([
  * Bases that get a derived `*-hover` token.
  * Delta is HSL lightness points: light scheme darkens (−), dark scheme lightens (+).
  * Secondary uses a larger step (replaces legacy `secondary/80` opacity).
+ * @deprecated Kept for v1 backwards compatibility; interactive components consume M3 state layer opacities instead.
  */
 export const INTERACTION_HOVER_SOURCES: Readonly<
   Record<string, { delta: number }>
@@ -183,7 +184,10 @@ export function shiftHslLightness(hsl: Hsl, delta: number): Hsl {
   return { ...hsl, l: clamp(hsl.l + delta, 0, 100) };
 }
 
-/** Light scheme darkens; dark scheme lightens — one rule for hover surfaces. */
+/**
+ * Light scheme darkens; dark scheme lightens — one rule for hover surfaces.
+ * @deprecated Kept for v1 backwards compatibility; interactive components consume M3 state layer opacities instead.
+ */
 export function deriveHoverCss(
   baseCss: string,
   scheme: ColorScheme,
@@ -197,6 +201,7 @@ export function deriveHoverCss(
 /**
  * Append derived `*-hover` tokens. Author only base semantics in JSON —
  * never hand-author `*-hover`.
+ * @deprecated Kept for v1 backwards compatibility; interactive components consume M3 state layer opacities instead.
  */
 export function withInteractionStates(
   semantic: Record<string, string>,

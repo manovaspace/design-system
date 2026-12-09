@@ -31,17 +31,17 @@ export type HoldToConfirmButtonProps = {
 const VARIANT_CLASSES = {
   destructive: {
     button:
-      "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
+      "bg-destructive text-destructive-foreground shadow-xs focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
     fill: "bg-black/25 dark:bg-white/20",
   },
   caution: {
     button:
-      "bg-status-warning text-status-warning-foreground shadow-xs hover:bg-status-warning/90 focus-visible:ring-status-warning/30",
+      "bg-status-warning text-status-warning-foreground shadow-xs focus-visible:ring-status-warning/30",
     fill: "bg-black/25 dark:bg-white/20",
   },
   default: {
     button:
-      "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 focus-visible:ring-ring/50",
+      "bg-primary text-primary-foreground shadow-xs focus-visible:ring-ring/50",
     fill: "bg-black/20 dark:bg-white/20",
   },
 } as const;
@@ -176,7 +176,7 @@ export function HoldToConfirmButton({
       aria-busy={progress >= 1}
       aria-disabled={disabled}
       className={cn(
-        "relative inline-flex items-center justify-center font-medium rounded-[var(--radius-lg)] overflow-hidden select-none touch-none transition-colors outline-hidden focus-visible:ring-[3px] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
+        "ui-state-layer relative inline-flex items-center justify-center font-medium rounded-[var(--radius-lg)] overflow-hidden select-none touch-none transition-all outline-hidden focus-visible:ring-[3px] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
         variantConfig.button,
         sizeConfig,
         className,

@@ -54,13 +54,36 @@ function readTokenValue(value: unknown): unknown {
   return isTokenLeaf(value) ? value.$value : value;
 }
 
+const DEPRECATED_HOVER_DESCRIPTION =
+  "@deprecated Use M3 state layer opacities (--md-sys-state-*-opacity) instead.";
+
+const DEPRECATED_HOVER_ROLE_KEYS = new Set([
+  "primaryHover",
+  "secondaryContainerHover",
+  "errorHover",
+  "surfaceContainerHover",
+]);
+
+const DEPRECATED_HOVER_ALIAS_KEYS = new Set([
+  "primary-hover",
+  "secondary-hover",
+  "destructive-hover",
+  "accent-hover",
+  "muted-hover",
+]);
+
 function buildDtcgM3ColorGroup(m3: M3ColorRoles): DtcgGroup {
   const group: DtcgGroup = {
     $type: "color",
     $description: "Material 3 canonical system color roles derived via HCT.",
   };
   for (const [role, hex] of Object.entries(m3)) {
-    group[role] = colorToken(hex);
+    group[role] = colorToken(
+      hex,
+      DEPRECATED_HOVER_ROLE_KEYS.has(role)
+        ? DEPRECATED_HOVER_DESCRIPTION
+        : undefined,
+    );
   }
   return group;
 }
@@ -208,6 +231,9 @@ export function buildDtcgDefaultDocument(
     shadcnAliasGroup[key] = {
       $value: isColor ? hexToDtcgColor(hex) : target,
       $type: isColor ? "color" : "string",
+      ...(DEPRECATED_HOVER_ALIAS_KEYS.has(key)
+        ? { $description: DEPRECATED_HOVER_DESCRIPTION }
+        : {}),
       $extensions: {
         "org.manovaspace.tokens": { cssVarValue: target },
       },

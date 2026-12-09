@@ -173,9 +173,13 @@ export type M3ColorRoles = {
   onWarning: string;
   warningContainer: string;
   onWarningContainer: string;
+  /** @deprecated Use M3 state layers (`--md-sys-state-hover-opacity`, etc.) instead of opaque hover tone shifts. */
   primaryHover: string;
+  /** @deprecated Use M3 state layers (`--md-sys-state-hover-opacity`, etc.) instead of opaque hover tone shifts. */
   secondaryContainerHover: string;
+  /** @deprecated Use M3 state layers (`--md-sys-state-hover-opacity`, etc.) instead of opaque hover tone shifts. */
   errorHover: string;
+  /** @deprecated Use M3 state layers (`--md-sys-state-hover-opacity`, etc.) instead of opaque hover tone shifts. */
   surfaceContainerHover: string;
   chart1: string;
   chart2: string;

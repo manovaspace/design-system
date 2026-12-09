@@ -115,18 +115,18 @@ function DefaultLink({
 
 const navItemClass = (active: boolean) =>
   cn(
-    "flex w-full items-center gap-2.5 rounded-e-md border-s-4 border-transparent px-3 py-2 text-start text-sm font-medium transition-colors cursor-pointer",
+    "ui-state-layer flex w-full items-center gap-2.5 rounded-e-md border-s-4 border-transparent px-3 py-2 text-start text-sm font-medium transition-all cursor-pointer",
     active
       ? "border-primary bg-primary/15 text-foreground"
-      : "text-muted-foreground hover:bg-muted/40 hover:text-foreground",
+      : "text-muted-foreground hover:text-foreground",
   );
 
 const navSubsectionClass = (active: boolean) =>
   cn(
-    "block cursor-pointer rounded-e-md border-s-4 border-transparent py-2 pe-3 ps-9 text-sm transition-colors",
+    "ui-state-layer block cursor-pointer rounded-e-md border-s-4 border-transparent py-2 pe-3 ps-9 text-sm transition-all",
     active
       ? "border-primary bg-primary/15 font-medium text-foreground"
-      : "text-muted-foreground hover:bg-muted/40 hover:text-foreground",
+      : "text-muted-foreground hover:text-foreground",
   );
 
 function NavSectionItem({

@@ -210,7 +210,7 @@ function PhoneIconAffordance({
 const triggerClassName = cn(
   "group/phone-number inline-flex items-center gap-1 leading-none",
   "rounded-[var(--radius-md)] px-1.5 py-0.5 -mx-1.5",
-  "transition-colors",
+  "transition-all",
   "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50",
 );
 
@@ -300,7 +300,7 @@ export function PhoneNumber({
         href={telHref}
         className={cn(
           triggerClassName,
-          "text-inherit hover:bg-muted/70 active:bg-muted",
+          "ui-state-layer text-inherit",
           className,
         )}
         onClick={stopIfNeeded}
@@ -322,7 +322,7 @@ export function PhoneNumber({
         onPointerDown={stopIfNeeded}
         className={cn(
           triggerClassName,
-          "cursor-copy hover:bg-muted/70 active:bg-muted",
+          "ui-state-layer cursor-copy",
           className,
         )}
         aria-label={copied ? resolvedLabels.copied : resolvedLabels.copy}
@@ -355,7 +355,7 @@ export function PhoneNumber({
           type="button"
           className={cn(
             triggerClassName,
-            "cursor-pointer hover:bg-muted/70 active:bg-muted",
+            "ui-state-layer cursor-pointer",
             className,
           )}
           aria-label={resolvedLabels.menu}

@@ -473,4 +473,22 @@ describe("ConfirmProvider and useConfirm", () => {
       expect(onResult).toHaveBeenCalledWith(false);
     });
   });
+
+  it("uses buttonVariants state-layer styling instead of opaque *-hover classes", () => {
+    render(
+      <ConfirmDialog
+        open
+        variant="destructive"
+        title="Delete item?"
+        confirmLabel="Delete"
+        onConfirm={() => {}}
+      />,
+    );
+
+    const confirmBtn = screen.getByRole("button", { name: "Delete" });
+    expect(confirmBtn.className).toContain("bg-destructive");
+    expect(confirmBtn.className).toContain("ui-state-layer");
+    expect(confirmBtn.className).not.toContain("hover:bg-destructive-hover");
+    expect(confirmBtn.className).not.toContain("hover:bg-primary-hover");
+  });
 });

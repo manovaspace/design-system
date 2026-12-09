@@ -265,7 +265,7 @@ function MenuOption({
       role="radio"
       aria-checked={checked}
       onClick={onSelect}
-      className="flex min-h-11 w-full items-center justify-between gap-3 rounded-md px-3 text-start text-sm text-foreground outline-hidden cursor-pointer hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+      className="ui-state-layer flex min-h-11 w-full items-center justify-between gap-3 rounded-md px-3 text-start text-sm text-foreground outline-hidden cursor-pointer transition-all focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span>{children}</span>
       {checked ? (

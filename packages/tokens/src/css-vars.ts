@@ -1,4 +1,4 @@
-import type { OrbitTokens } from "./schema/types.js";
+import type { OrbitTokens, OrbitTokensRaw } from "./schema/types.js";
 
 export function colorVarName(family: string, step: string): string {
   return `--mnv-${family}-${step}`;
@@ -34,7 +34,7 @@ export function breakpointVarName(key: string): string {
 
 /** Non-semantic v1 variables: colour scales, spacing, typography, radii, shadow, breakpoint. */
 export function tokensToLegacyCssVars(
-  tokens: OrbitTokens,
+  tokens: OrbitTokensRaw,
 ): Map<string, string> {
   const vars = new Map<string, string>();
 

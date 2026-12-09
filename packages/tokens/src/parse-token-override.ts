@@ -1,4 +1,4 @@
-import { isBrandOrTenantInput } from "./dtcg/brand-pipeline.js";
+import { isBrandOrTenantInput } from "./dtcg/runtime-css.js";
 import type { BrandTokensInput, TenantSeedInput } from "./dtcg/types.js";
 import type { OrbitTokenOverride } from "./schema/types.js";
 

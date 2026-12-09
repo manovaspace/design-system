@@ -150,8 +150,53 @@ const colorEntries = Object.entries(legacyRaw.color)
   })
   .join("\n");
 
+const GENERATED_TS_BANNER = `/**
+ * AUTO-GENERATED from default.json — do not edit by hand.
+ */`;
+
+const defaultTokensRawPath = join(srcDir, "default-tokens-raw.ts");
 writeFileSync(
-  join(srcDir, "colors.ts"),
+  defaultTokensRawPath,
+  `${GENERATED_TS_BANNER}
+
+import type { OrbitTokensRaw } from "./schema/types.js";
+
+export const defaultTokensRaw: OrbitTokensRaw = ${JSON.stringify(legacyRaw, null, 2)};
+`,
+);
+
+const defaultBrandM3Roles = {
+  light: Object.fromEntries(
+    Object.entries(resolvedV2.schemes.light).map(([contrast, scheme]) => [
+      contrast,
+      scheme.m3,
+    ]),
+  ),
+  dark: Object.fromEntries(
+    Object.entries(resolvedV2.schemes.dark).map(([contrast, scheme]) => [
+      contrast,
+      scheme.m3,
+    ]),
+  ),
+};
+
+const defaultBrandRolesPath = join(srcDir, "default-brand-roles.ts");
+writeFileSync(
+  defaultBrandRolesPath,
+  `${GENERATED_TS_BANNER}
+
+import type { ContrastLevel, M3ColorRoles } from "./dtcg/types.js";
+
+export const DEFAULT_BRAND_M3_ROLES: {
+  light: Record<ContrastLevel, M3ColorRoles>;
+  dark: Record<ContrastLevel, M3ColorRoles>;
+} = ${JSON.stringify(defaultBrandM3Roles, null, 2)};
+`,
+);
+
+const colorsTsPath = join(srcDir, "colors.ts");
+writeFileSync(
+  colorsTsPath,
   `/**
  * AUTO-GENERATED from default.json — do not edit by hand.
  */
@@ -165,6 +210,23 @@ export type MnvColorStep = keyof (typeof mnvColors)["primary"];
 
 export { validateMnvColors } from "./validate-tokens.js";
 `,
+);
+
+execFileSync(
+  "bun",
+  [
+    "x",
+    "biome",
+    "format",
+    "--write",
+    defaultTokensRawPath,
+    defaultBrandRolesPath,
+    colorsTsPath,
+  ],
+  {
+    cwd: root,
+    stdio: "inherit",
+  },
 );
 
 console.log("[@manovaspace/tokens] codegen complete (DTCG 2025.10 + M3 HCT)");

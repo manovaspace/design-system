@@ -28,6 +28,19 @@ import { Tooltip as Tooltip_3 } from 'radix-ui';
 import { UseFormReturn } from 'react-hook-form';
 import { VariantProps } from 'class-variance-authority';
 
+// @public
+export function ActionTile(input: ActionTileProps): React_2.JSX.Element;
+
+// @public (undocumented)
+export type ActionTileProps = Omit<React_2.ComponentProps<"button">, "children"> & {
+    icon: React_2.ReactNode;
+    label: React_2.ReactNode;
+    description?: React_2.ReactNode;
+    badge?: React_2.ReactNode;
+    asChild?: boolean;
+    children?: React_2.ReactNode;
+};
+
 // @public (undocumented)
 export function applyDocumentLocale(locale: string, dir: TextDirection): void;
 
@@ -56,6 +69,27 @@ export type CollapsibleContentProps = ComponentProps<typeof CollapsibleContent_2
 
 // @public (undocumented)
 export function CollapsibleTrigger(input: React.ComponentProps<typeof Collapsible_2.CollapsibleTrigger>): React_2.JSX.Element;
+
+// @public
+export function ColorSwatchPicker(input: ColorSwatchPickerProps): React_2.JSX.Element;
+
+// @public (undocumented)
+export type ColorSwatchPickerOption = {
+    value: string;
+    color: string;
+    label: string;
+    disabled?: boolean;
+};
+
+// @public (undocumented)
+export type ColorSwatchPickerProps = Omit<React_2.ComponentProps<"div">, "defaultValue" | "onChange"> & {
+    options: readonly ColorSwatchPickerOption[];
+    value?: string;
+    defaultValue?: string;
+    onValueChange?: (value: string) => void;
+    size?: "lg" | "md" | "sm";
+    disabled?: boolean;
+};
 
 // @public (undocumented)
 export type ConfirmFn = (options: ConfirmOptions) => Promise<boolean>;
@@ -252,6 +286,22 @@ export function FieldDescription(input: ComponentProps<"p">): React_2.JSX.Elemen
 
 // @public
 export function FieldGroup(input: ComponentProps<"div">): React_2.JSX.Element;
+
+// @public
+export function FilePickerTrigger(input: FilePickerTriggerProps): React_2.JSX.Element;
+
+// @public (undocumented)
+export type FilePickerTriggerProps = Omit<React_2.ComponentProps<"button">, "onChange"> & {
+    accept?: string;
+    capture?: React_2.InputHTMLAttributes<HTMLInputElement>["capture"];
+    multiple?: boolean;
+    name?: string;
+    onFilesChange?: (files: FileList | null) => void;
+    variant?: "button" | "tile";
+    icon?: React_2.ReactNode;
+    label?: React_2.ReactNode;
+    description?: React_2.ReactNode;
+};
 
 // @public (undocumented)
 export function Form<TFieldValues extends FieldValues>(input: UseFormReturn<TFieldValues> & {
@@ -661,6 +711,30 @@ export type ScrollAreaProps = ComponentProps<typeof ScrollArea_2> & {
 
 // @public (undocumented)
 export function ScrollBar(input: React_2.ComponentProps<typeof ScrollArea_3.ScrollAreaScrollbar>): React_2.JSX.Element;
+
+// @public
+export function SelectableImageTile(input: SelectableImageTileProps): React_2.JSX.Element;
+
+// @public (undocumented)
+export type SelectableImageTileProps = Omit<React_2.ComponentProps<"button">, "children" | "onChange"> & {
+    src: string;
+    alt: string;
+    label?: React_2.ReactNode;
+    selected?: boolean;
+    defaultSelected?: boolean;
+    onSelectedChange?: (selected: boolean) => void;
+};
+
+// @public
+export function SelectablePill(input: SelectablePillProps): React_2.JSX.Element;
+
+// @public (undocumented)
+export type SelectablePillProps = Omit<React_2.ComponentProps<"button">, "onChange"> & {
+    selected?: boolean;
+    defaultSelected?: boolean;
+    onSelectedChange?: (selected: boolean) => void;
+    icon?: React_2.ReactNode;
+};
 
 // @public (undocumented)
 export function Slider(input: React_2.ComponentProps<typeof Slider_2.Root>): React_2.JSX.Element;

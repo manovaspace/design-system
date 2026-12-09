@@ -92,12 +92,10 @@ function sectionOf(text, heading) {
   return text.slice(start, end < 0 ? undefined : end);
 }
 
-/** Prefixes of `Name*` tokens in the Templates section; they cover props and parts. */
-function templateWildcards(text) {
+/** Prefixes of `Name*` tokens in wildcard sections; they cover props and parts. */
+function sectionWildcards(text, heading) {
   return [
-    ...sectionOf(text, "## Templates").matchAll(
-      /(^|[|,\s])([A-Za-z0-9_]+)\*/gm,
-    ),
+    ...sectionOf(text, heading).matchAll(/(^|[|,\s])([A-Za-z0-9_]+)\*/gm),
   ].map((match) => match[2]);
 }
 
@@ -106,7 +104,10 @@ function appears(text, name) {
   if (new RegExp(`(^|[|,\\s])${escaped}([|,\\s]|$)`, "m").test(text)) {
     return true;
   }
-  return templateWildcards(text).some((prefix) => name.startsWith(prefix));
+  return [
+    ...sectionWildcards(text, "## Templates"),
+    ...sectionWildcards(text, "## Experimental"),
+  ].some((prefix) => name.startsWith(prefix));
 }
 
 describe("generated agent index", () => {
@@ -244,6 +245,62 @@ export function Beta(_props: BetaProps) {
     expect(text).toContain("## Experimental");
     const experimental = text.slice(text.indexOf("## Experimental"));
     expect(experimental).toContain("Beta");
+  });
+
+  test("groups Experimental types with Name* wildcards while keeping standalone types", () => {
+    const fixture = writeFixture({
+      reports: {
+        "ui-experimental.api.md": report(`
+// @public @experimental (undocumented)
+export function Form(input: unknown): React_2.JSX.Element;
+
+// @public @experimental (undocumented)
+export function ActionTile(input: ActionTileProps): React_2.JSX.Element;
+
+// @public (undocumented)
+export type ActionTileProps = {
+    label: string;
+};
+
+// @public (undocumented)
+export type FormatPersianDateOptions = {
+    format?: string;
+};
+
+// @public (undocumented)
+export type TextDirection = "ltr" | "rtl";
+`),
+      },
+      sources: {
+        "composed/action-tile.tsx": `
+/** @experimental */
+export type ActionTileProps = { label: string };
+/** @experimental */
+export function ActionTile(_props: ActionTileProps) { return null; }
+`,
+        "form.tsx": `
+/** @experimental */
+export function Form(_props: unknown) { return null; }
+`,
+        "lib/locale-format.ts": `
+/** @experimental */
+export type FormatPersianDateOptions = { format?: string };
+`,
+        "locale-preference.tsx": `
+/** @experimental */
+export type TextDirection = "ltr" | "rtl";
+`,
+      },
+    });
+
+    const { text } = generateAgentIndex(fixture);
+    const experimental = sectionOf(text, "## Experimental");
+    expect(experimental).toContain(
+      "ActionTile*,FormatPersianDateOptions,TextDirection|type|||@ui/experimental",
+    );
+    expect(appears(text, "ActionTileProps")).toBe(true);
+    expect(appears(text, "FormatPersianDateOptions")).toBe(true);
+    expect(appears(text, "TextDirection")).toBe(true);
   });
 
   test("keeps experimental page templates in the Templates area", () => {

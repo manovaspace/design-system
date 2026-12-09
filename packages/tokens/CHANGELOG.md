@@ -1,5 +1,12 @@
 # @manovaspace/tokens
 
+## 2.2.0
+
+### Minor Changes
+
+- 303e758: Consume Material 3 state-layer opacity tokens (`--md-sys-state-*-opacity`) via `.ui-state-layer` across interactive controls and deprecate `*-hover` colour tokens.
+- bf4679a: Add `@manovaspace/tokens/runtime` subpath without `@material/material-color-utilities` and switch `TokenProvider` and `ThemeColorSync` to use it so client bundles exclude the HCT pipeline.
+
 ## 2.1.0
 
 ### Minor Changes

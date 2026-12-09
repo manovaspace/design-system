@@ -1,5 +1,26 @@
 # @manovaspace/ui
 
+## 1.23.0
+
+### Minor Changes
+
+- e6abf13: Add `trigger="button"`, `valueLabel`, and `size="default" | "touch"` support to `ComboboxAsync`.
+- a59237e: Add `ConfirmProvider`, `useConfirm()`, `variant="warning"`, `icon` slot, and opener focus restoration to `ConfirmDialog`.
+- 7be9ac5: Add experimental `ResponsiveSheet` and rebuild `EditFieldSheet` on `ResponsiveSheet` and `SheetActions` using CSS `md` breakpoints.
+- 303e758: Consume Material 3 state-layer opacity tokens (`--md-sys-state-*-opacity`) via `.ui-state-layer` across interactive controls and deprecate `*-hover` colour tokens.
+
+### Patch Changes
+
+- 984f00d: Ensure `AmountInput` `size="touch"` reaches at least 44 px on the focusable `<input>` and avoid `Number` exponent notation for huge values in digits mode and quick chips.
+- c9f67aa: Unwrap CommonJS default exports for `react-multi-date-picker` and `react-date-object` so `DatePicker`, `DateTimePicker`, and `WheelDate*` components work under Node-style ESM interop.
+- 767d3b7: Add block padding to text-only `.ui-row` items without a leading slot and add a localizable `closeLabel` prop to `DialogContent` and `DialogFooter`.
+- b13f092: Fix accessibility defects surfaced by Storybook axe checks (`--color-destructive-foreground`, non-heading `AlertTitle`, `Slider` thumb ARIA label forwarding, and `aria-disabled` on addon wrappers).
+- bf4679a: Add `@manovaspace/tokens/runtime` subpath without `@material/material-color-utilities` and switch `TokenProvider` and `ThemeColorSync` to use it so client bundles exclude the HCT pipeline.
+- 86e3fee: Ensure `EntityPagination` buttons meet the 44 px touch target below `md` and give `SegmentedControl` `size="lg"` a 44 px option height with full-width stretching.
+- Updated dependencies [303e758]
+- Updated dependencies [bf4679a]
+  - @manovaspace/tokens@2.2.0
+
 ## 1.22.1
 
 ### Patch Changes

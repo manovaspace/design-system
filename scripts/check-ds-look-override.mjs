@@ -351,19 +351,6 @@ export const COMPOSED_LOOK_OVERRIDE_ALLOW = {
     {
       reason: "pre-existing; migrate per ADR-078",
     },
-  "edit-field-sheet.tsx::DialogContent::p-6": {
-    reason: "pre-existing; migrate per ADR-078",
-  },
-  "edit-field-sheet.tsx::DialogHeader::p-0 pb-2": {
-    reason: "pre-existing; migrate per ADR-078",
-  },
-  "edit-field-sheet.tsx::SheetContent::p-6 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] rounded-t-[var(--radius-xl)]":
-    {
-      reason: "pre-existing; migrate per ADR-078",
-    },
-  "edit-field-sheet.tsx::SheetHeader::p-0 pb-2": {
-    reason: "pre-existing; migrate per ADR-078",
-  },
   "entity-browser/entity-filter-bar.tsx::Badge::font-data px-1.5 tabular-nums":
     {
       reason: "pre-existing; migrate per ADR-078",

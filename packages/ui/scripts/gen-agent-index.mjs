@@ -66,8 +66,7 @@ const PINNED_DETAIL_NAMES = [
 
 const HEADER = [
   "# @manovaspace/ui agent index — https://ui.manova.space (`o audit usage SYMBOL`)",
-  "# Templates first (experimental). @ui=@manovaspace/ui; subpaths @ui/<name>.",
-  "# Names|kind|purpose|props|path  Props: name:type[?][=default]; +N = more.",
+  "# Names|kind|purpose|props|path — @ui=@manovaspace/ui",
 ];
 
 function readFile(file) {

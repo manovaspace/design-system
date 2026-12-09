@@ -605,6 +605,29 @@ export function Progress(input: React_2.ComponentProps<typeof Progress_2.Root>):
 export function resolveLocaleDir(locale: string, rtlLocales: readonly string[]): TextDirection;
 
 // @public
+export function ResponsiveSheet(input: ResponsiveSheetProps): React_2.JSX.Element;
+
+// @public
+export type ResponsiveSheetPresentation = "auto" | "bottom" | "drawer" | "full" | "modal";
+
+// @public (undocumented)
+export type ResponsiveSheetProps = {
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+    presentation?: ResponsiveSheetPresentation;
+    title: React_2.ReactNode;
+    description?: React_2.ReactNode;
+    closeLabel: string;
+    footer?: React_2.ReactNode;
+    children: React_2.ReactNode;
+    returnFocus?: React_2.RefObject<HTMLElement | null> | HTMLElement | null;
+    className?: string;
+    bodyClassName?: string;
+    preventClose?: boolean;
+    onOpenAutoFocus?: (event: Event) => void;
+};
+
+// @public
 export function ScrollArea(input: ScrollAreaProps): React_2.JSX.Element;
 
 // Warning: (ae-forgotten-export) The symbol "ScrollArea_2" needs to be exported by the entry point experimental.d.ts

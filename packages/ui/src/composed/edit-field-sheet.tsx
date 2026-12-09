@@ -1,33 +1,13 @@
 "use client";
 
+import type * as React from "react";
 import type { JSX } from "react";
-import * as React from "react";
-import {
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
-import { Button } from "../button.js";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "../dialog.js";
 import { Input } from "../input.js";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "../sheet.js";
-import { Spinner } from "../spinner.js";
 import { Field } from "./field.js";
+import { ResponsiveSheet } from "./responsive-sheet.js";
+import { SheetActions } from "./sheet-actions.js";
 
 export type EditFieldSheetProps = {
   open: boolean;
@@ -50,37 +30,9 @@ export type EditFieldSheetProps = {
   dir?: "ltr" | "rtl" | "auto";
 };
 
-const SM_MEDIA_QUERY = "(min-width: 640px)";
-
-function subscribe(onStoreChange: () => void) {
-  if (
-    typeof window === "undefined" ||
-    typeof window.matchMedia !== "function"
-  ) {
-    return () => {};
-  }
-  const media = window.matchMedia(SM_MEDIA_QUERY);
-  media.addEventListener("change", onStoreChange);
-  return () => media.removeEventListener("change", onStoreChange);
-}
-
-function getSnapshot() {
-  if (
-    typeof window === "undefined" ||
-    typeof window.matchMedia !== "function"
-  ) {
-    return true;
-  }
-  return window.matchMedia(SM_MEDIA_QUERY).matches;
-}
-
-function useMinSmViewport() {
-  return useSyncExternalStore(subscribe, getSnapshot, () => false);
-}
-
 /**
  * Responsive single-field edit sheet.
- * Bottom sheet below `sm`, centred dialog from `sm`.
+ * Full-screen sheet below `md`, centred dialog from `md` via CSS.
  * Automatically manages draft state, autofocus, whitespace normalization,
  * submit gating and error recovery.
  */
@@ -104,38 +56,48 @@ export function EditFieldSheet({
   autoComplete,
   dir,
 }: EditFieldSheetProps): JSX.Element {
-  const isDesktop = useMinSmViewport();
   const inputId = useId();
+  const formId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const focusAfterErrorRef = useRef(false);
 
   const [draft, setDraft] = useState(value);
-  const [error, setError] = useState<string | null>(null);
+  const [fieldError, setFieldError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (open) {
+      focusAfterErrorRef.current = false;
       setDraft(value);
-      setError(null);
+      setFieldError(null);
+      setSubmitError(null);
       setIsSaving(false);
     }
   }, [open, value]);
 
-  useLayoutEffect(() => {
-    if (open) {
+  useEffect(() => {
+    if (open && !isSaving && focusAfterErrorRef.current) {
+      focusAfterErrorRef.current = false;
       inputRef.current?.focus();
     }
-  }, [open]);
+  }, [open, isSaving]);
 
   const normalizedDraft = draft.trim().replace(/\s+/g, " ");
   const normalizedValue = value.trim().replace(/\s+/g, " ");
   const isUnchanged = normalizedDraft === normalizedValue;
   const isSaveDisabled = isSaving || isUnchanged;
 
+  const requestClose = () => {
+    if (!isSaving) {
+      onOpenChange(false);
+    }
+  };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setDraft(e.target.value);
-    if (error) {
-      setError(null);
-    }
+    if (fieldError) setFieldError(null);
+    if (submitError) setSubmitError(null);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -143,7 +105,7 @@ export function EditFieldSheet({
     const nextValue = draft.trim().replace(/\s+/g, " ");
 
     if (required && !nextValue) {
-      setError(requiredMessage);
+      setFieldError(requiredMessage);
       inputRef.current?.focus();
       return;
     }
@@ -151,7 +113,7 @@ export function EditFieldSheet({
     if (validate) {
       const validationError = validate(nextValue);
       if (validationError) {
-        setError(validationError);
+        setFieldError(validationError);
         inputRef.current?.focus();
         return;
       }
@@ -163,88 +125,72 @@ export function EditFieldSheet({
 
     try {
       setIsSaving(true);
-      setError(null);
+      setFieldError(null);
+      setSubmitError(null);
       await onSave(nextValue);
       setIsSaving(false);
       onOpenChange(false);
     } catch {
+      focusAfterErrorRef.current = true;
       setIsSaving(false);
-      setError(saveFailedMessage);
-      inputRef.current?.focus();
+      setSubmitError(saveFailedMessage);
     }
   };
 
-  const formContent = (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <Field
-        label={label}
-        htmlFor={inputId}
-        hint={helper}
-        error={error}
-        required={required}
-      >
-        <Input
-          id={inputId}
-          ref={inputRef}
-          value={draft}
-          onChange={handleChange}
-          maxLength={maxLength}
-          autoComplete={autoComplete}
-          inputMode={inputMode}
-          dir={dir}
-          disabled={isSaving}
-          autoFocus
-        />
-      </Field>
-
-      <div className="flex flex-row items-center justify-end gap-2 pt-2">
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => onOpenChange(false)}
-          disabled={isSaving}
-        >
-          {cancelLabel}
-        </Button>
-        <Button type="submit" disabled={isSaveDisabled}>
-          {isSaving ? <Spinner className="size-4 me-2" /> : null}
-          {saveLabel}
-        </Button>
-      </div>
-    </form>
-  );
-
-  if (isDesktop) {
-    return (
-      <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="sm:max-w-md p-6">
-          <DialogHeader className="p-0 pb-2">
-            <DialogTitle>{title}</DialogTitle>
-            <DialogDescription className="sr-only">
-              {helper || title}
-            </DialogDescription>
-          </DialogHeader>
-          {formContent}
-        </DialogContent>
-      </Dialog>
-    );
-  }
-
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent
-        side="bottom"
-        closeLabel={closeLabel}
-        className="rounded-t-[var(--radius-xl)] pb-[calc(1rem+env(safe-area-inset-bottom,0px))] p-6"
-      >
-        <SheetHeader className="p-0 pb-2">
-          <SheetTitle>{title}</SheetTitle>
-          <SheetDescription className="sr-only">
-            {helper || title}
-          </SheetDescription>
-        </SheetHeader>
-        {formContent}
-      </SheetContent>
-    </Sheet>
+    <ResponsiveSheet
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (nextOpen) onOpenChange(true);
+        else requestClose();
+      }}
+      presentation="auto"
+      title={title}
+      closeLabel={closeLabel}
+      preventClose={isSaving}
+      onOpenAutoFocus={(event) => {
+        event.preventDefault();
+        inputRef.current?.focus();
+      }}
+      footer={
+        <SheetActions
+          secondary={{
+            label: cancelLabel,
+            onClick: requestClose,
+            disabled: isSaving,
+          }}
+          primary={{
+            label: saveLabel,
+            type: "submit",
+            form: formId,
+            disabled: isSaveDisabled,
+            pending: isSaving,
+          }}
+          error={submitError}
+        />
+      }
+    >
+      <form id={formId} onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <Field
+          label={label}
+          htmlFor={inputId}
+          hint={helper}
+          error={fieldError}
+          required={required}
+        >
+          <Input
+            id={inputId}
+            ref={inputRef}
+            value={draft}
+            onChange={handleChange}
+            maxLength={maxLength}
+            autoComplete={autoComplete}
+            inputMode={inputMode}
+            dir={dir}
+            disabled={isSaving}
+          />
+        </Field>
+      </form>
+    </ResponsiveSheet>
   );
 }

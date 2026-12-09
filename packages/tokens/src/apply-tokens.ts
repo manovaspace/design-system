@@ -9,21 +9,21 @@ import {
 import type {
   BrandTokensInput,
   ResolvedBrandTokens,
-  ResolvedSchemeTokens,
   TenantSeedInput,
 } from "./dtcg/types.js";
 import { recallBrandTokens } from "./dtcg/v1-bridge.js";
 import { resolveTokensWithBrand } from "./resolve-tokens.js";
+import {
+  type ApplyTokensTarget,
+  applyRuntimeCss,
+  clearAppliedTokens,
+  type RuntimeTokenInput,
+  schemeTargetEntries,
+} from "./runtime-dom.js";
 import type { OrbitTokens, OrbitTokensRaw } from "./schema/types.js";
 
-const STYLE_ID = "orbit-tokens-runtime";
-
-export type ApplyTokensTarget = HTMLElement | null | undefined;
-export type RuntimeTokenInput =
-  | OrbitTokensRaw
-  | BrandTokensInput
-  | TenantSeedInput
-  | ResolvedBrandTokens;
+export type { ApplyTokensTarget, RuntimeTokenInput };
+export { clearAppliedTokens };
 
 /**
  * v1 runtime CSS: the non-colour v1 variables, then the M3 colour block that
@@ -33,15 +33,6 @@ export type RuntimeTokenInput =
 function v1RuntimeCss(tokens: OrbitTokens, brand: ResolvedBrandTokens): string {
   const legacyCss = mapToCssBlock(":root", tokensToLegacyCssVars(tokens));
   return `${legacyCss}\n${resolvedBrandTokensToCss(brand)}`;
-}
-
-function schemeTargetEntries(
-  scheme: ResolvedSchemeTokens,
-): Array<[string, string]> {
-  return [
-    ...Object.entries(scheme.mdSysColorVars),
-    ...Object.entries(scheme.shadcnAliasVars),
-  ];
 }
 
 /**
@@ -82,7 +73,7 @@ export function applyTokens(
   if (typeof document === "undefined") return;
 
   let css: string;
-  let darkTargetEntries: Array<[string, string]> = [];
+  let darkTargetEntries: Array<[string, string]>;
 
   if (isResolvedBrandTokens(raw) || isBrandOrTenantInput(raw)) {
     const resolved = resolveV2Input(raw);
@@ -98,25 +89,5 @@ export function applyTokens(
     );
   }
 
-  let style = document.getElementById(STYLE_ID) as HTMLStyleElement | null;
-
-  if (!style) {
-    style = document.createElement("style");
-    style.id = STYLE_ID;
-    document.body.insertBefore(style, document.body.firstChild);
-  }
-
-  style.textContent = css;
-  // ponytail: never re-parent the node — SSR / React may own its mount point
-
-  if (target?.classList.contains("dark")) {
-    for (const [name, value] of darkTargetEntries) {
-      target.style.setProperty(name, value);
-    }
-  }
-}
-
-export function clearAppliedTokens(): void {
-  if (typeof document === "undefined") return;
-  document.getElementById(STYLE_ID)?.remove();
+  applyRuntimeCss(css, darkTargetEntries, target);
 }

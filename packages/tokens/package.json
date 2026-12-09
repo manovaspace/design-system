@@ -30,8 +30,8 @@
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check:api": "bun ../../scripts/api-report.mjs check -c api-extractor.json",
-    "update:api": "bun ../../scripts/api-report.mjs update -c api-extractor.json",
+    "check:api": "bun ../../scripts/api-report.mjs check -c api-extractor.json -c api-extractor.runtime.json",
+    "update:api": "bun ../../scripts/api-report.mjs update -c api-extractor.json -c api-extractor.runtime.json",
     "check:package": "publint && attw --pack .",
     "clean": "rm -rf dist fonts"
   },
@@ -39,6 +39,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js"
     },
     "./tokens.css": "./dist/tokens.css",
     "./fonts.css": "./dist/fonts.css",

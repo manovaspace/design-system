@@ -24,5 +24,6 @@ export default defineUnbundledConfig({
     "@hookform/resolvers/zod",
     "zod",
     "@manovaspace/tokens",
+    "@manovaspace/tokens/runtime",
   ],
 });

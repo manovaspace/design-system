@@ -2,40 +2,13 @@ import { resolveBrandTokens } from "./dtcg/brand-pipeline.js";
 import type { ResolvedBrandTokens, TokenColorScheme } from "./dtcg/types.js";
 import { rememberBrandTokens, v1ToBrandInput } from "./dtcg/v1-bridge.js";
 import { normalizeSemanticColor, withInteractionStates } from "./hsl-color.js";
+import { deepMerge, mergeTokenOverridesRaw } from "./merge-tokens.js";
 import { resolveRecord } from "./ref-resolve.js";
 import type {
   OrbitTokenOverride,
   OrbitTokens,
   OrbitTokensRaw,
 } from "./schema/types.js";
-
-function deepMerge<T extends Record<string, unknown>>(
-  base: T,
-  override: Record<string, unknown> | undefined,
-): T {
-  if (!override) return base;
-  const result = { ...base } as Record<string, unknown>;
-  for (const key of Object.keys(override)) {
-    const baseVal = base[key];
-    const overrideVal = override[key];
-    if (
-      overrideVal &&
-      typeof overrideVal === "object" &&
-      !Array.isArray(overrideVal) &&
-      baseVal &&
-      typeof baseVal === "object" &&
-      !Array.isArray(baseVal)
-    ) {
-      result[key] = deepMerge(
-        baseVal as Record<string, unknown>,
-        overrideVal as Record<string, unknown>,
-      );
-    } else if (overrideVal !== undefined) {
-      result[key] = overrideVal;
-    }
-  }
-  return result as T;
-}
 
 function normalizeSemanticRecord(
   record: Record<string, string>,
@@ -110,27 +83,7 @@ export function resolveTokensWithBrand(
   return { tokens, brand };
 }
 
-export function mergeTokenOverridesRaw(
-  base: OrbitTokensRaw,
-  ...overrides: (OrbitTokenOverride | undefined)[]
-): OrbitTokensRaw {
-  let merged = base;
-  for (const override of overrides) {
-    if (override) {
-      merged = deepMerge(
-        merged,
-        override as Record<string, unknown>,
-      ) as OrbitTokensRaw;
-    }
-  }
-
-  if (merged.semantic.dark) {
-    const { dark: _ignored, ...semantic } = merged.semantic;
-    merged = { ...merged, semantic };
-  }
-
-  return merged;
-}
+export { mergeTokenOverridesRaw };
 
 export function mergeTokenOverrides(
   base: OrbitTokensRaw,

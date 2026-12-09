@@ -187,7 +187,7 @@ export const defaultDtcgDocument: DtcgDocument;
 // @public (undocumented)
 export const defaultTokens: OrbitTokens;
 
-// @public (undocumented)
+// @public
 export const defaultTokensRaw: OrbitTokensRaw;
 
 // @public (undocumented)

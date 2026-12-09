@@ -352,7 +352,7 @@ export function Alpha(_props: AlphaProps) {
       },
     });
 
-    expect(() => generateAgentIndex({ ...fixture, maxBytes: 200 })).toThrow(
+    expect(() => generateAgentIndex({ ...fixture, maxBytes: 180 })).toThrow(
       /8192|cap|exceed/i,
     );
   });

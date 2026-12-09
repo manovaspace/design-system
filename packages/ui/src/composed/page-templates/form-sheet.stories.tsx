@@ -113,12 +113,99 @@ export const Default: Story = {
   render: (args: { open?: boolean }) => (
     <ItemFormSheet initialOpen={args.open} />
   ),
+  parameters: {
+    docs: {
+      source: {
+        code: `<FormSheet
+  open={open}
+  onOpenChange={setOpen}
+  title="افزودن کالا"
+  closeLabel="بستن"
+  primaryAction={{
+    label: "افزودن کالا",
+    type: "submit",
+    form: "item-form",
+  }}
+  secondaryAction={{ label: "انصراف" }}
+>
+  <form
+    id="item-form"
+    className="flex flex-col gap-4"
+    onSubmit={(event) => event.preventDefault()}
+  >
+    <Field label="نام کالا">
+      <Input id="item-name" name="item-name" />
+    </Field>
+    <Field label="واحد">
+      <Input
+        id="item-unit"
+        name="item-unit"
+        placeholder="عدد، کیلوگرم، بسته"
+      />
+    </Field>
+    <Field label="موجودی اولیه">
+      <Input
+        id="item-opening"
+        name="item-opening"
+        inputMode="numeric"
+        placeholder="۰"
+      />
+    </Field>
+  </form>
+</FormSheet>`,
+      },
+    },
+  },
 };
 
 export const Pending: Story = {
   render: (args: { open?: boolean }) => (
     <ItemFormSheet initialOpen={args.open} pending />
   ),
+  parameters: {
+    docs: {
+      source: {
+        code: `<FormSheet
+  open={open}
+  onOpenChange={setOpen}
+  title="افزودن کالا"
+  closeLabel="بستن"
+  primaryAction={{
+    label: "افزودن کالا",
+    type: "submit",
+    form: "item-form",
+    pending: true,
+  }}
+  secondaryAction={{ label: "انصراف" }}
+>
+  <form
+    id="item-form"
+    className="flex flex-col gap-4"
+    onSubmit={(event) => event.preventDefault()}
+  >
+    <Field label="نام کالا">
+      <Input id="item-name" name="item-name" />
+    </Field>
+    <Field label="واحد">
+      <Input
+        id="item-unit"
+        name="item-unit"
+        placeholder="عدد، کیلوگرم، بسته"
+      />
+    </Field>
+    <Field label="موجودی اولیه">
+      <Input
+        id="item-opening"
+        name="item-opening"
+        inputMode="numeric"
+        placeholder="۰"
+      />
+    </Field>
+  </form>
+</FormSheet>`,
+      },
+    },
+  },
 };
 
 export const WithError: Story = {
@@ -128,10 +215,131 @@ export const WithError: Story = {
       error="ذخیره نشد. دوباره تلاش کنید."
     />
   ),
+  parameters: {
+    docs: {
+      source: {
+        code: `<FormSheet
+  open={open}
+  onOpenChange={setOpen}
+  title="افزودن کالا"
+  closeLabel="بستن"
+  primaryAction={{
+    label: "افزودن کالا",
+    type: "submit",
+    form: "item-form",
+  }}
+  secondaryAction={{ label: "انصراف" }}
+  error="ذخیره نشد. دوباره تلاش کنید."
+>
+  <form
+    id="item-form"
+    className="flex flex-col gap-4"
+    onSubmit={(event) => event.preventDefault()}
+  >
+    <Field label="نام کالا">
+      <Input id="item-name" name="item-name" />
+    </Field>
+    <Field label="واحد">
+      <Input
+        id="item-unit"
+        name="item-unit"
+        placeholder="عدد، کیلوگرم، بسته"
+      />
+    </Field>
+    <Field label="موجودی اولیه">
+      <Input
+        id="item-opening"
+        name="item-opening"
+        inputMode="numeric"
+        placeholder="۰"
+      />
+    </Field>
+  </form>
+</FormSheet>`,
+      },
+    },
+  },
 };
 
 export const LongForm: Story = {
   render: (args: { open?: boolean }) => (
     <ItemFormSheet initialOpen={args.open} fields={LONG_FIELDS} />
   ),
+  parameters: {
+    docs: {
+      source: {
+        code: `<FormSheet
+  open={open}
+  onOpenChange={setOpen}
+  title="افزودن کالا"
+  closeLabel="بستن"
+  primaryAction={{
+    label: "افزودن کالا",
+    type: "submit",
+    form: "item-form",
+  }}
+  secondaryAction={{ label: "انصراف" }}
+>
+  <form
+    id="item-form"
+    className="flex flex-col gap-4"
+    onSubmit={(event) => event.preventDefault()}
+  >
+    <Field label="نام کالا">
+      <Input id="item-name" name="item-name" />
+    </Field>
+    <Field label="واحد">
+      <Input
+        id="item-unit"
+        name="item-unit"
+        placeholder="عدد، کیلوگرم، بسته"
+      />
+    </Field>
+    <Field label="موجودی اولیه">
+      <Input
+        id="item-opening"
+        name="item-opening"
+        inputMode="numeric"
+        placeholder="۰"
+      />
+    </Field>
+    <Field label="کد کالا">
+      <Input id="item-code" name="item-code" />
+    </Field>
+    <Field label="دسته‌بندی">
+      <Input id="item-category" name="item-category" />
+    </Field>
+    <Field label="بارکد">
+      <Input id="item-barcode" name="item-barcode" inputMode="numeric" />
+    </Field>
+    <Field label="تأمین‌کننده">
+      <Input id="item-supplier" name="item-supplier" />
+    </Field>
+    <Field label="حداقل موجودی">
+      <Input id="item-min-stock" name="item-min-stock" inputMode="numeric" />
+    </Field>
+    <Field label="حداکثر موجودی">
+      <Input id="item-max-stock" name="item-max-stock" inputMode="numeric" />
+    </Field>
+    <Field label="قیمت خرید">
+      <Input
+        id="item-purchase-price"
+        name="item-purchase-price"
+        inputMode="numeric"
+      />
+    </Field>
+    <Field label="قیمت فروش">
+      <Input id="item-sale-price" name="item-sale-price" inputMode="numeric" />
+    </Field>
+    <Field label="قفسه">
+      <Input id="item-shelf" name="item-shelf" />
+    </Field>
+    <Field label="یادداشت">
+      <Input id="item-note" name="item-note" />
+    </Field>
+  </form>
+</FormSheet>`,
+      },
+    },
+  },
 };

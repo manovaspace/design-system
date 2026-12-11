@@ -1,5 +1,11 @@
 # @manovaspace/ui
 
+## 1.25.0
+
+### Minor Changes
+
+- 6d2b29c: Extend `ResponsiveSheet` with `headerStart`, `headerActions`, `stickySubheader`, `headingRef`, `bodyRef`, and `tabIndex={-1}` on the title; add `warning` variant to `Alert`; and add `size` and `tone` props plus reduced-motion support to `Progress`.
+
 ## 1.24.0
 
 ### Minor Changes

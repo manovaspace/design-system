@@ -335,4 +335,24 @@ describe("ResponsiveSheet", () => {
     });
     expect(document.activeElement).toBe(opener);
   });
+
+  it("renders headerStart, headerActions, stickySubheader, and exposes focusable headingRef and bodyRef", () => {
+    const headingRef = { current: null as HTMLHeadingElement | null };
+    const bodyRef = { current: null as HTMLDivElement | null };
+    renderSheet({
+      headerStart: <button type="button">Back</button>,
+      headerActions: <button type="button">Edit</button>,
+      stickySubheader: <input aria-label="Filter items" />,
+      headingRef,
+      bodyRef,
+    });
+
+    expect(screen.getByRole("button", { name: "Back" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Edit" })).toBeTruthy();
+    expect(screen.getByRole("textbox", { name: "Filter items" })).toBeTruthy();
+    expect(headingRef.current?.getAttribute("tabindex")).toBe("-1");
+    expect(bodyRef.current?.getAttribute("data-slot")).toBe(
+      "responsive-sheet-body",
+    );
+  });
 });

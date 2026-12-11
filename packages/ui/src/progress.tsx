@@ -1,1 +1,1 @@
-export { Progress } from "./primitives/progress.js";
+export { Progress, type ProgressProps } from "./primitives/progress.js";

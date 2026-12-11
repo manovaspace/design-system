@@ -189,7 +189,7 @@ export {
   type PageShellProps,
   pageShellContentVariants,
 } from "./page-shell.js";
-export { Progress } from "./progress.js";
+export { Progress, type ProgressProps } from "./progress.js";
 export {
   ScrollArea,
   type ScrollAreaProps,

@@ -17,21 +17,21 @@
     },
     "apps/storybook": {
       "name": "@manovaspace/storybook",
-      "version": "0.0.14",
+      "version": "0.0.15",
       "dependencies": {
-        "@manovaspace/tokens": "^1.0.0",
-        "@manovaspace/ui": "^1.17.0",
+        "@manovaspace/tokens": "^2.0.0",
+        "@manovaspace/ui": "^1.19.0",
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "react-hook-form": "^7.91.0",
       },
       "devDependencies": {
-        "@manovaspace/devtools": "^0.0.17",
+        "@manovaspace/devtools": "^0.0.18",
         "@manovaspace/tsconfig": "^0.1.2",
         "@storybook/addon-a11y": "^10.6.5",
         "@storybook/addon-docs": "^10.6.5",
         "@storybook/addon-mcp": "^10.6.7",
-        "@storybook/addon-themes": "^10.6.5",
+        "@storybook/addon-themes": "^11.0.0",
         "@storybook/addon-vitest": "^10.6.5",
         "@storybook/react-vite": "^10.6.5",
         "@tailwindcss/vite": "^4.3.3",
@@ -51,10 +51,10 @@
     },
     "packages/devtools": {
       "name": "@manovaspace/devtools",
-      "version": "0.0.17",
+      "version": "0.0.18",
       "dependencies": {
-        "@manovaspace/tokens": "^1.0.0",
-        "@manovaspace/ui": "^1.2.0",
+        "@manovaspace/tokens": "^2.0.0",
+        "@manovaspace/ui": "^1.19.0",
       },
       "devDependencies": {
         "@manovaspace/build": "^0.1.0",
@@ -75,7 +75,7 @@
     },
     "packages/tokens": {
       "name": "@manovaspace/tokens",
-      "version": "1.1.0",
+      "version": "2.2.0",
       "dependencies": {
         "@fontsource/estedad": "^5.3.0",
         "@fontsource/ibm-plex-mono": "^5.3.0",
@@ -94,9 +94,9 @@
     },
     "packages/ui": {
       "name": "@manovaspace/ui",
-      "version": "1.18.0",
+      "version": "1.25.0",
       "dependencies": {
-        "@manovaspace/tokens": "^1.1.0",
+        "@manovaspace/tokens": "^2.2.0",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "framer-motion": "^14.9.0",
@@ -747,7 +747,7 @@
 
     "@storybook/addon-mcp": ["@storybook/addon-mcp@10.6.7", "", { "dependencies": { "@tmcp/adapter-valibot": "^0.1.5", "@tmcp/transport-http": "^0.8.5", "tmcp": "^1.19.4", "valibot": "^1.4.0" }, "peerDependencies": { "@storybook/addon-vitest": "^10.6.7", "storybook": "^10.6.7" }, "optionalPeers": ["@storybook/addon-vitest"] }, "sha512-UU3zMALeW5tee35WYsTU6PZE2m2B0KTqur58xFgE+up/dOCaLkvLqETKV3Xs/4ejP15rBVRV7yNfW3ZxwDV/wQ=="],
 
-    "@storybook/addon-themes": ["@storybook/addon-themes@10.6.5", "", { "dependencies": { "ts-dedent": "^2.0.0" }, "peerDependencies": { "storybook": "^10.6.5" } }, "sha512-2x6M1vWafp/cDUJzGRkGpVpB6sF4VIuVgpPTyCfEOLtF3S7HaIBalnWqDJ0JvQ/t2e7qtUXKCHZ1C7gREdYOsw=="],
+    "@storybook/addon-themes": ["@storybook/addon-themes@11.0.5", "", { "dependencies": { "ts-dedent": "^2.2.0" }, "peerDependencies": { "storybook": "^11.0.5" } }, "sha512-cqoPhmafTrTFcpyOjslzfVkS419w6GB+Kov/bsyvxojl8vE4L8Zv1JdZnEGFK+GxU9OAUW5K+YcmEdUCgcHm4A=="],
 
     "@storybook/addon-vitest": ["@storybook/addon-vitest@10.6.9", "", { "dependencies": { "@storybook/global": "^5.0.0", "@storybook/icons": "^2.0.2" }, "peerDependencies": { "@vitest/browser": "^4.0.0 || ^5.0.0", "@vitest/browser-playwright": "^4.0.0 || ^5.0.0", "storybook": "^10.6.9", "vitest": "^4.0.0 || ^5.0.0" }, "optionalPeers": ["@vitest/browser", "@vitest/browser-playwright", "vitest"] }, "sha512-L+GHQ0QJRti0cb/UXIeUnihufqC+zt+ZcDiS3MoHCps2KSFV04EJ4rXBDw4z6qPRbZ+CdR+z61lt5hX03AaVYg=="],
 

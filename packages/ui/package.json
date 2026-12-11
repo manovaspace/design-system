@@ -1,6 +1,6 @@
 {
   "name": "@manovaspace/ui",
-  "version": "1.24.0",
+  "version": "1.25.0",
   "description": "Radix and Tailwind component primitives with motion, icons, and token integration",
   "license": "MIT",
   "type": "module",

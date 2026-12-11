@@ -51,6 +51,16 @@ export type ResponsiveSheetProps = {
   preventClose?: boolean;
   /** Optional hook to customize initial focus when the sheet opens. */
   onOpenAutoFocus?: (event: Event) => void;
+  /** Optional leading control in the header (for example a back button). */
+  headerStart?: React.ReactNode;
+  /** Optional action controls rendered in the header before the close button. */
+  headerActions?: React.ReactNode;
+  /** Optional sticky subheader rendered between the header and scrolling body. */
+  stickySubheader?: React.ReactNode;
+  /** Ref forwarded to the dialog heading (always `tabIndex={-1}` for programmatic focus). */
+  headingRef?: React.Ref<HTMLHeadingElement>;
+  /** Ref forwarded to the scrollable body container. */
+  bodyRef?: React.Ref<HTMLDivElement>;
 };
 
 const PRESENTATION_CLASSES: Record<ResponsiveSheetPresentation, string> = {
@@ -95,6 +105,11 @@ export function ResponsiveSheet({
   bodyClassName,
   preventClose = false,
   onOpenAutoFocus,
+  headerStart,
+  headerActions,
+  stickySubheader,
+  headingRef,
+  bodyRef,
 }: ResponsiveSheetProps) {
   const keyboardInset = useKeyboardInset(open);
   const contentRef = useRef<HTMLDivElement | null>(null);
@@ -199,8 +214,11 @@ export function ResponsiveSheet({
             data-slot="responsive-sheet-header"
             className="flex shrink-0 flex-row items-center justify-between gap-3 border-b border-border px-4 py-3"
           >
+            {headerStart}
             <div className="flex min-w-0 flex-1 flex-col gap-1 text-start">
               <DialogPrimitive.Title
+                ref={headingRef}
+                tabIndex={-1}
                 data-slot="responsive-sheet-title"
                 className="text-base font-semibold text-foreground"
               >
@@ -215,6 +233,7 @@ export function ResponsiveSheet({
                 </DialogPrimitive.Description>
               ) : null}
             </div>
+            {headerActions}
             <Button
               type="button"
               variant="ghost"
@@ -226,7 +245,14 @@ export function ResponsiveSheet({
             </Button>
           </div>
 
+          {stickySubheader ? (
+            <div data-slot="responsive-sheet-subheader" className="shrink-0">
+              {stickySubheader}
+            </div>
+          ) : null}
+
           <div
+            ref={bodyRef}
             data-slot="responsive-sheet-body"
             className={cn(
               "min-h-0 flex-1 overflow-y-auto overscroll-contain p-4",

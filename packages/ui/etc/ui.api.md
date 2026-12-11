@@ -117,7 +117,7 @@ export const AlertTriangleIcon: lucide_react.LucideIcon;
 
 // @public (undocumented)
 export const alertVariants: (props?: ({
-    variant?: "default" | "destructive" | "success" | null | undefined;
+    variant?: "default" | "destructive" | "success" | "warning" | null | undefined;
 } & class_variance_authority_types.ClassProp) | undefined) => string;
 
 // @public

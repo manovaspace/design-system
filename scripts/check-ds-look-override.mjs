@@ -462,7 +462,7 @@ export const COMPOSED_LOOK_OVERRIDE_ALLOW = {
   "progressive-dialog/progressive-dialog.tsx::DialogContent::p-0": {
     reason: "pre-existing; migrate per ADR-078",
   },
-  "progressive-dialog/progressive-dialog.tsx::DialogHeader::border-b border-border px-4 py-3":
+  "progressive-dialog/progressive-dialog.tsx::DialogHeader::border-b border-border max-md:pt-[max(0.75rem,env(safe-area-inset-top))] px-4 py-3":
     {
       reason: "pre-existing; migrate per ADR-078",
     },

@@ -319,4 +319,17 @@ describe("ProgressiveDialog segmented progress", () => {
     rerender(<ProgressiveDialog {...props} stepIndex={1} focusKey="item-2" />);
     expect(document.activeElement).toBe(content);
   });
+
+  it("contains overscroll and respects top safe area on mobile sheets", () => {
+    setViewport(false);
+    renderDialog();
+    const content = document.querySelector(
+      '[data-slot="progressive-dialog-content"]',
+    ) as HTMLElement;
+    const header = document.querySelector(
+      '[data-slot="dialog-header"]',
+    ) as HTMLElement;
+    expect(content.className).toContain("overscroll-contain");
+    expect(header.className).toContain("safe-area-inset-top");
+  });
 });

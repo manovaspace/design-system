@@ -308,7 +308,7 @@ function ProgressiveDialogFrame({
 
   return (
     <div className={cn("flex h-full flex-col", className)}>
-      <DialogHeader className="flex-row items-center justify-between gap-3 border-b border-border px-4 py-3">
+      <DialogHeader className="flex-row items-center justify-between gap-3 border-b border-border px-4 py-3 max-md:pt-[max(0.75rem,env(safe-area-inset-top))]">
         <DialogTitle className="text-base font-semibold text-foreground">
           {title}
         </DialogTitle>
@@ -393,7 +393,7 @@ function ProgressiveDialogFrame({
         ref={contentRef}
         tabIndex={-1}
         data-slot="progressive-dialog-content"
-        className="flex-1 overflow-y-auto px-4 py-4 outline-hidden"
+        className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 outline-hidden"
       >
         {children}
       </div>

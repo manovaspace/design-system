@@ -1,5 +1,11 @@
 # @manovaspace/ui
 
+## 1.25.1
+
+### Patch Changes
+
+- 0104a0c: Add top safe-area inset padding to `ProgressiveDialog` mobile header and `overscroll-contain` to its scroll body.
+
 ## 1.25.0
 
 ### Minor Changes

@@ -95,6 +95,13 @@
     font-family: var(--font-sans);
     line-height: var(--line-height-normal);
   }
+  :lang(fa) {
+    letter-spacing: 0;
+  }
+  body:lang(fa),
+  :lang(fa) body {
+    line-height: var(--line-height-relaxed);
+  }
   html {
     @apply font-sans;
   }

@@ -134,6 +134,16 @@ describe("Adaptive Shell Components", () => {
       const header = screen.getByRole("banner");
       expect(header.className).toContain("bg-background");
       expect(header.className).toContain("border-b");
+      expect(
+        screen.getByRole("heading", { name: "Default Header" }),
+      ).toBeTruthy();
+    });
+
+    it("renders title without an h1 landmark when titleAs is span", () => {
+      render(<ShellHeader title="Console" titleAs="span" variant="default" />);
+
+      expect(screen.getByText("Console")).toBeTruthy();
+      expect(screen.queryByRole("heading")).toBeNull();
     });
 
     it("renders attached menuSheet slot", () => {

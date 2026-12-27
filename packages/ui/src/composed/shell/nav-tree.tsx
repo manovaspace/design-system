@@ -79,7 +79,7 @@ function renderBadge(badge: ReactNode) {
     return (
       <Badge
         variant="secondary"
-        className="min-w-5 justify-center px-1.5 py-0 text-[10px] tabular-nums"
+        className="min-w-5 justify-center px-1.5 py-0 tabular-nums"
       >
         {badge}
       </Badge>
@@ -115,17 +115,17 @@ function DefaultLink({
 
 const navItemClass = (active: boolean) =>
   cn(
-    "ui-state-layer flex w-full items-center gap-2.5 rounded-e-md border-s-4 border-transparent px-3 py-2 text-start text-sm font-medium transition-all cursor-pointer",
+    "ui-state-layer flex w-full items-center gap-2.5 rounded-e-md border-s-2 border-transparent px-3 py-2 text-start text-sm font-medium outline-hidden transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
     active
-      ? "border-primary bg-primary/15 text-foreground"
+      ? "border-primary bg-primary/10 text-foreground"
       : "text-muted-foreground hover:text-foreground",
   );
 
 const navSubsectionClass = (active: boolean) =>
   cn(
-    "ui-state-layer block cursor-pointer rounded-e-md border-s-4 border-transparent py-2 pe-3 ps-9 text-sm transition-all",
+    "ui-state-layer block cursor-pointer rounded-e-md border-s-2 border-transparent py-2 pe-3 ps-9 text-sm outline-hidden transition-all focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
     active
-      ? "border-primary bg-primary/15 font-medium text-foreground"
+      ? "border-primary bg-primary/10 font-medium text-foreground"
       : "text-muted-foreground hover:text-foreground",
   );
 

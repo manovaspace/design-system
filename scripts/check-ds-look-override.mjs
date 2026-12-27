@@ -486,7 +486,7 @@ export const COMPOSED_LOOK_OVERRIDE_ALLOW = {
   "shell/nav-mobile-sheet.tsx::SheetHeader::border-b border-border px-4 py-4": {
     reason: "pre-existing; migrate per ADR-078",
   },
-  "shell/nav-tree.tsx::Badge::px-1.5 py-0 tabular-nums text-[10px]": {
+  "shell/nav-tree.tsx::Badge::px-1.5 py-0 tabular-nums": {
     reason: "pre-existing; migrate per ADR-078",
   },
   "wheel-date-picker.tsx::SheetContent::bg-background text-foreground": {

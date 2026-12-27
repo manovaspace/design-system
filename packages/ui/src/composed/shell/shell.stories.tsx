@@ -1,6 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 
+import { Avatar, AvatarFallback } from "../../avatar.js";
+import { Button } from "../../button.js";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "../../dropdown-menu.js";
 import { HomeIcon, PackageIcon, WalletIcon } from "../../icons.js";
 import { NavMobileSheet } from "./nav-mobile-sheet.js";
 import { NavRail } from "./nav-rail.js";
@@ -74,4 +84,55 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => <AdaptiveShellDemo />,
+};
+
+export const ConsoleDefault: Story = {
+  render: function ConsoleDefaultStory() {
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    return (
+      <div className="flex min-h-[360px] overflow-hidden rounded-xl border border-border bg-background">
+        <NavRail
+          brand={
+            <span className="text-sm font-semibold">Platform Console</span>
+          }
+        >
+          <NavTree items={NAV_ITEMS} currentPath="/finance" />
+        </NavRail>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <ShellHeader
+            variant="default"
+            titleAs="span"
+            title="Platform Console"
+            menuOpen={menuOpen}
+            onMenuOpenChange={setMenuOpen}
+            userCard={
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="sm" className="gap-2 px-2">
+                    <Avatar className="size-7">
+                      <AvatarFallback>AJ</AvatarFallback>
+                    </Avatar>
+                    <span className="text-sm font-medium">Alireza</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuLabel>Account</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem>Language: English</DropdownMenuItem>
+                  <DropdownMenuItem>Sign out</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            }
+          />
+          <main className="p-6">
+            <h1 className="text-2xl font-bold tracking-tight">Tenants</h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Calm bordered header with account menu and single page h1.
+            </p>
+          </main>
+        </div>
+      </div>
+    );
+  },
 };

@@ -10,10 +10,21 @@ import {
 export type ButtonProps = ComponentProps<typeof PrimitiveButton> &
   VariantProps<typeof buttonVariants>;
 
-/** Variants that render with no drop shadow (text/utility buttons). */
-const shadowlessVariants = new Set(["ghost", "link"]);
+/** Variants that either stay flat or already define their own shadow token. */
+const shadowlessVariants = new Set([
+  "ghost",
+  "link",
+  "outline",
+  "secondary",
+  "solid",
+  "brand",
+]);
 
-/** Public Button — use this in apps, not primitives. */
+/**
+ * Public Button — use this in apps, not primitives.
+ * Defaults to `size="lg"` for touch-friendly primary actions; pass `size="sm"` or
+ * `size="default"` in dense desktop toolbars and table rows.
+ */
 export function Button({
   className,
   size = "lg",
@@ -26,6 +37,8 @@ export function Button({
       className={cn(
         "rounded-[var(--radius-lg)] font-medium",
         hasShadow && "shadow-[var(--shadow-sm)]",
+        variant === "destructive" &&
+          "text-destructive-foreground dark:bg-destructive",
         className,
       )}
       size={size}

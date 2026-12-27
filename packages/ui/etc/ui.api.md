@@ -666,13 +666,16 @@ export interface EntityFilterBarProps {
     className?: string;
     // (undocumented)
     clearAllLabel: string;
+    // @deprecated
     filtersLabel?: string;
+    // @deprecated
     filtersSheetTitle?: string;
     fullScreen?: boolean;
     // (undocumented)
     onClearAll: () => void;
     // (undocumented)
     removeChipLabel: string;
+    // @deprecated
     showResultsLabel?: string;
     suffix?: ReactNode;
 }

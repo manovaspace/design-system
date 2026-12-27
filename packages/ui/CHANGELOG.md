@@ -1,5 +1,12 @@
 # @manovaspace/ui
 
+## 1.26.0
+
+### Minor Changes
+
+- 5153863: Add semantic status variants (`success`, `warning`, `danger`, `neutral`) to `Badge` using `--status-*` tokens and replace hardcoded `text-white` on `Badge` `destructive` with `text-destructive-foreground`. Wire `Alert` `success` to `--status-success` to match `warning` and `destructive`. Soften `FilterPillBar` active pills from solid primary to a tonal fill (`bg-primary/12`, `border-primary/60`, `text-foreground`).
+- 14f1325: Add `titleAs` (`"h1" | "span" | "div"`, default `"h1"`) to `ShellHeader` so consoles with page-level headings avoid duplicate `<h1>` landmarks, and document the bordered `default` variant with an `Avatar` + `DropdownMenu` account menu story. Refine `NavTree` active indicator from `border-s-4 bg-primary/15` to `border-s-2 bg-primary/10`, add `focus-visible:ring-inset`, and bump numeric badge text from `10px` to `text-xs`.
+
 ## 1.25.1
 
 ### Patch Changes

@@ -234,6 +234,22 @@ describe("Button variant shadow", () => {
     const button = screen.getByRole("button", { name: "Link" });
     expect(button.className).not.toContain("shadow-[var(--shadow-sm)]");
   });
+
+  it.each(["outline", "secondary", "solid", "brand"] as const)(
+    "does not stack shadow-sm onto %s variant",
+    (variant) => {
+      render(<Button variant={variant}>{variant}</Button>);
+      const button = screen.getByRole("button", { name: variant });
+      expect(button.className).not.toContain("shadow-[var(--shadow-sm)]");
+    },
+  );
+
+  it("uses semantic destructive foreground on destructive Button", () => {
+    render(<Button variant="destructive">Delete</Button>);
+    const button = screen.getByRole("button", { name: "Delete" });
+    expect(button.className).toContain("text-destructive-foreground");
+    expect(button.className).not.toContain("text-white");
+  });
 });
 
 describe("buttonVariants M3 state layers", () => {

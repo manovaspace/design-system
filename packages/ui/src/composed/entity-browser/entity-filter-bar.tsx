@@ -102,11 +102,20 @@ export interface EntityFilterBarProps {
   clearAllLabel: string;
   onClearAll: () => void;
   removeChipLabel: string;
-  /** Mobile sheet trigger label. Defaults to "فیلترها". */
+  /**
+   * Mobile sheet trigger label. Pass a localized string in multilingual apps.
+   * @deprecated Always pass explicitly; omitting falls back to a Persian default.
+   */
   filtersLabel?: string;
-  /** Mobile sheet title. Defaults to "فیلتر نتایج". */
+  /**
+   * Mobile sheet title. Pass a localized string in multilingual apps.
+   * @deprecated Always pass explicitly; omitting falls back to a Persian default.
+   */
   filtersSheetTitle?: string;
-  /** Mobile sheet dismiss CTA. Defaults to "نمایش نتایج". */
+  /**
+   * Mobile sheet dismiss CTA. Pass a localized string in multilingual apps.
+   * @deprecated Always pass explicitly; omitting falls back to a Persian default.
+   */
   showResultsLabel?: string;
   /** Right-aligned meta (e.g. result count). Overrides EntityBrowser `resultMeta`. */
   suffix?: ReactNode;

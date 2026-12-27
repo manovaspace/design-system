@@ -10,18 +10,27 @@ import { cn } from "../../lib/utils.js";
 
 export type ShellHeaderVariant = "primary" | "default" | "brand";
 
+export type ShellHeaderTitleTag = "h1" | "span" | "div";
+
 export interface ShellHeaderProps {
   label?: ReactNode;
   title: ReactNode;
+  /**
+   * Element tag rendered for `title`. Defaults to `"h1"` for backwards
+   * compatibility; pass `"span"` or `"div"` when the page body renders its own `<h1>`.
+   */
+  titleAs?: ShellHeaderTitleTag;
   openMenuLabel?: string;
   menuOpen?: boolean;
   onMenuOpenChange?: (open: boolean) => void;
   menuSheetId?: string;
   menuSheet?: ReactNode;
   isLoading?: boolean;
+  /** Use `"default"` for calm bordered headers in desktop consoles and admin apps. */
   variant?: ShellHeaderVariant;
   brandMark?: ReactNode;
   headerActions?: ReactNode;
+  /** Account slot; pair `Avatar` with `DropdownMenu` instead of inline IDs or logout buttons. */
   userCard?: ReactNode;
   className?: string;
 }
@@ -29,6 +38,7 @@ export interface ShellHeaderProps {
 export function ShellHeader({
   label,
   title,
+  titleAs: TitleTag = "h1",
   openMenuLabel = "Open menu",
   menuOpen = false,
   onMenuOpenChange,
@@ -77,9 +87,9 @@ export function ShellHeader({
                   {label}
                 </p>
               ) : null}
-              <h1 className="truncate text-lg font-semibold tracking-tight">
+              <TitleTag className="truncate text-lg font-semibold tracking-tight">
                 {title}
-              </h1>
+              </TitleTag>
             </div>
           </div>
 

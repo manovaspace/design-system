@@ -164,8 +164,21 @@ describe("NavTree", () => {
   it("renders badges on items and subsections", () => {
     render(<NavTree items={sampleItems} currentPath="/settings/security" />);
 
-    expect(screen.getByText("12")).toBeTruthy();
+    const countBadge = screen.getByText("12");
+    expect(countBadge).toBeTruthy();
+    expect(countBadge.className).toContain("text-xs");
+    expect(countBadge.className).not.toContain("text-[10px]");
     expect(screen.getByText("Alert")).toBeTruthy();
+  });
+
+  it("uses restrained active styling and inset focus ring", () => {
+    render(<NavTree items={sampleItems} currentPath="/dashboard" />);
+
+    const dashboardLink = screen.getByRole("link", { name: "Dashboard" });
+    expect(dashboardLink.className).toContain("border-s-2");
+    expect(dashboardLink.className).toContain("bg-primary/10");
+    expect(dashboardLink.className).toContain("focus-visible:ring-2");
+    expect(dashboardLink.className).toContain("focus-visible:ring-inset");
   });
 
   it("renders action item triggering onClick and onNavigate", () => {

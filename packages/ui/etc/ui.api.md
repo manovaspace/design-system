@@ -1667,9 +1667,9 @@ export interface ShellHeaderProps {
     openMenuLabel?: string;
     // (undocumented)
     title: ReactNode;
-    // (undocumented)
+    // Warning: (ae-forgotten-export) The symbol "ShellHeaderTitleTag" needs to be exported by the entry point index.d.ts
+    titleAs?: ShellHeaderTitleTag;
     userCard?: ReactNode;
-    // (undocumented)
     variant?: ShellHeaderVariant;
 }
 

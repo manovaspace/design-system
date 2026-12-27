@@ -11,8 +11,7 @@ const alertVariants = cva(
     variants: {
       variant: {
         default: "border-border bg-background text-foreground",
-        success:
-          "border-[color-mix(in_oklab,var(--primary)_35%,var(--border))] bg-background text-foreground",
+        success: "border-status-success bg-status-success/10 text-foreground",
         warning: "border-status-warning bg-status-warning/10 text-foreground",
         destructive: "border-destructive bg-destructive/10 text-foreground",
       },

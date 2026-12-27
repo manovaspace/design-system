@@ -82,6 +82,28 @@ describe("FilterPillBar", () => {
       ).toBe("false");
     });
 
+    it("styles the active pill with a tonal fill instead of solid primary", () => {
+      renderBar([
+        {
+          kind: "toggle",
+          id: "status",
+          label: "Status",
+          options: statusOptions,
+          value: "paid",
+          onChange: vi.fn(),
+          allLabel: "همه",
+        },
+      ]);
+
+      const pill = screen.getByRole("button", { name: "پرداخت‌شده" });
+      const chip = pill.querySelector("span");
+      expect(chip?.className).toContain("bg-primary/12");
+      expect(chip?.className).toContain("text-foreground");
+      expect(chip?.className).not.toContain(
+        "bg-primary text-primary-foreground",
+      );
+    });
+
     it("selects an option when it is not selected", () => {
       const onChange = vi.fn();
       renderBar([

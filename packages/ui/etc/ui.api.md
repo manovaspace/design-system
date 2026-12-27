@@ -179,7 +179,7 @@ export function Badge(input: React_2.ComponentProps<"span"> & VariantProps<typeo
 
 // @public (undocumented)
 export const badgeVariants: (props?: ({
-    variant?: "default" | "destructive" | "ghost" | "link" | "outline" | "secondary" | null | undefined;
+    variant?: "danger" | "default" | "destructive" | "ghost" | "link" | "neutral" | "outline" | "secondary" | "success" | "warning" | null | undefined;
 } & class_variance_authority_types.ClassProp) | undefined) => string;
 
 // @public

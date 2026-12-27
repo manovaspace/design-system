@@ -22,6 +22,10 @@ export const States: Story = {
         <AlertTitle>Published</AlertTitle>
         <AlertDescription>The latest version is live.</AlertDescription>
       </Alert>
+      <Alert variant="warning">
+        <AlertTitle>Approaching limit</AlertTitle>
+        <AlertDescription>Usage is at 85% of your plan quota.</AlertDescription>
+      </Alert>
       <Alert variant="destructive">
         <AlertTitle>Save failed</AlertTitle>
         <AlertDescription>Check the form and try again.</AlertDescription>

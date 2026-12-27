@@ -104,7 +104,7 @@ function Pill({
         className={cn(
           "inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-colors group-focus-visible:ring-2 group-focus-visible:ring-ring",
           active
-            ? "border-primary bg-primary text-primary-foreground"
+            ? "border-primary/60 bg-primary/12 text-foreground"
             : "border-border bg-card text-foreground hover:bg-muted",
         )}
       >

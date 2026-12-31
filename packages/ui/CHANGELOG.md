@@ -1,5 +1,13 @@
 # @manovaspace/ui
 
+## 1.26.1
+
+### Patch Changes
+
+- 8f67b45: Avoid stacking `shadow-[var(--shadow-sm)]` onto `Button` variants that already define their own shadow or border (`outline`, `secondary`, `solid`, `brand`), and use `text-destructive-foreground` on `Button` `destructive` for dark-mode contrast safety. Document localized string expectations on `EntityFilterBar` fallback labels.
+- 2e7a1b9: Default `NavMobileSheet` to logical `side="start"` so navigation drawers open from the start edge in both RTL (`fa`) and LTR (`en`) layouts, and expose an optional `side` prop (`"start" | "end" | "left" | "right"`).
+- 2c08759: Add `exact?: boolean` to `NavItemConfig` and `NavSubsection` and `defaultOpen?: boolean` to `NavItemConfig` in `NavTree`. Prevent parent routes like `/workspace` from over-matching nested routes when `exact` is set, preserve exact query-string matching for tab-based subsections, and match `/` with query or hash strings.
+
 ## 1.26.0
 
 ### Minor Changes

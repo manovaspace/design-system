@@ -18,6 +18,7 @@ export interface NavMobileSheetProps {
   onOpenChange: (open: boolean) => void;
   title?: ReactNode;
   description?: ReactNode;
+  side?: "start" | "end" | "left" | "right";
   children: ReactNode;
   footer?: ReactNode;
   userCard?: ReactNode;
@@ -30,6 +31,7 @@ export function NavMobileSheet({
   onOpenChange,
   title,
   description,
+  side = "start",
   children,
   footer,
   userCard,
@@ -39,7 +41,7 @@ export function NavMobileSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         id={id}
-        side="right"
+        side={side}
         className={cn("flex w-full flex-col gap-0 p-0 sm:max-w-xs", className)}
       >
         <SheetHeader

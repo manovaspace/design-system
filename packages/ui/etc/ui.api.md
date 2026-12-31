@@ -1237,6 +1237,8 @@ export interface NavMobileSheetProps {
     // (undocumented)
     open: boolean;
     // (undocumented)
+    side?: "end" | "left" | "right" | "start";
+    // (undocumented)
     title?: ReactNode;
     // (undocumented)
     userCard?: ReactNode;

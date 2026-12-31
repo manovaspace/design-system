@@ -220,5 +220,32 @@ describe("Adaptive Shell Components", () => {
       expect(screen.queryByRole("dialog")).toBeNull();
       expect(screen.queryByText("Hidden Links")).toBeNull();
     });
+
+    it("defaults to logical side='start' and allows overriding side", () => {
+      const { rerender } = render(
+        <NavMobileSheet open={true} onOpenChange={() => {}} title="Menu">
+          <div>Links</div>
+        </NavMobileSheet>,
+      );
+
+      const dialog = screen.getByRole("dialog");
+      expect(dialog.className).toContain("start-0");
+      expect(dialog.className).not.toContain("right-0");
+
+      rerender(
+        <NavMobileSheet
+          open={true}
+          onOpenChange={() => {}}
+          title="Menu"
+          side="end"
+        >
+          <div>Links</div>
+        </NavMobileSheet>,
+      );
+
+      const endDialog = screen.getByRole("dialog");
+      expect(endDialog.className).toContain("end-0");
+      expect(endDialog.className).not.toContain("start-0");
+    });
   });
 });

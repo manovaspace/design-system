@@ -1212,6 +1212,8 @@ export type NavItemConfig = {
     icon?: ComponentType<IconProps>;
     key?: string;
     badge?: ReactNode;
+    exact?: boolean;
+    defaultOpen?: boolean;
     subsections?: readonly NavSubsection[];
     isAction?: boolean;
     onClick?: () => void;
@@ -1267,6 +1269,7 @@ export type NavSubsection = {
     label: ReactNode;
     key?: string;
     badge?: ReactNode;
+    exact?: boolean;
 };
 
 // @public (undocumented)

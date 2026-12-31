@@ -252,5 +252,95 @@ describe("NavTree", () => {
     rerender(<NavTree items={rootItems} currentPath="/" />);
     expect(homeLink.getAttribute("aria-current")).toBe("page");
     expect(aboutLink.getAttribute("aria-current")).toBeNull();
+
+    rerender(<NavTree items={rootItems} currentPath="/?lang=en" />);
+    expect(homeLink.getAttribute("aria-current")).toBe("page");
+    expect(aboutLink.getAttribute("aria-current")).toBeNull();
+  });
+
+  it("supports exact matching to prevent parent route prefix over-matching", () => {
+    const workspaceItems: NavItemConfig[] = [
+      {
+        href: "/workspace",
+        label: "Overview",
+        exact: true,
+      },
+      {
+        href: "/workspace/pages",
+        label: "Pages",
+        subsections: [
+          {
+            href: "/workspace/pages",
+            label: "All pages",
+            exact: true,
+          },
+          {
+            href: "/workspace/pages/suppliers",
+            label: "Suppliers",
+          },
+        ],
+      },
+    ];
+
+    const { rerender } = render(
+      <NavTree
+        items={workspaceItems}
+        currentPath="/workspace/pages/suppliers"
+      />,
+    );
+
+    const overviewLink = screen.getByRole("link", { name: "Overview" });
+    const allPagesLink = screen.getByRole("link", { name: "All pages" });
+    const suppliersLink = screen.getByRole("link", { name: "Suppliers" });
+
+    expect(overviewLink.getAttribute("aria-current")).toBeNull();
+    expect(allPagesLink.getAttribute("aria-current")).toBeNull();
+    expect(suppliersLink.getAttribute("aria-current")).toBe("page");
+
+    rerender(
+      <NavTree items={workspaceItems} currentPath="/workspace?range=30d" />,
+    );
+    expect(overviewLink.getAttribute("aria-current")).toBe("page");
+  });
+
+  it("supports defaultOpen on collapsible sections and exact query-string subsection matching", () => {
+    const items: NavItemConfig[] = [
+      {
+        href: "/workspace/sources/fryto",
+        label: "Sources",
+        defaultOpen: true,
+        subsections: [
+          {
+            href: "/workspace/sources/fryto?tab=health",
+            label: "Health",
+          },
+          {
+            href: "/workspace/sources/fryto?tab=capabilities",
+            label: "Capabilities",
+          },
+        ],
+      },
+    ];
+
+    const { rerender } = render(
+      <NavTree items={items} currentPath="/workspace" />,
+    );
+
+    const sectionButton = screen.getByRole("button", { name: /Sources/ });
+    expect(sectionButton.getAttribute("aria-expanded")).toBe("true");
+    expect(sectionButton.className).not.toContain("border-primary");
+
+    rerender(
+      <NavTree
+        items={items}
+        currentPath="/workspace/sources/fryto?tab=capabilities"
+      />,
+    );
+
+    const healthLink = screen.getByRole("link", { name: "Health" });
+    const capabilitiesLink = screen.getByRole("link", { name: "Capabilities" });
+    expect(healthLink.getAttribute("aria-current")).toBeNull();
+    expect(capabilitiesLink.getAttribute("aria-current")).toBe("page");
+    expect(sectionButton.className).toContain("border-primary");
   });
 });

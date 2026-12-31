@@ -14,6 +14,7 @@ export type NavSubsection = {
   label: ReactNode;
   key?: string;
   badge?: ReactNode;
+  exact?: boolean;
 };
 
 export type NavItemConfig = {
@@ -22,6 +23,8 @@ export type NavItemConfig = {
   icon?: ComponentType<IconProps>;
   key?: string;
   badge?: ReactNode;
+  exact?: boolean;
+  defaultOpen?: boolean;
   subsections?: readonly NavSubsection[];
   isAction?: boolean;
   onClick?: () => void;
@@ -41,7 +44,11 @@ export interface NavTreeProps {
   className?: string;
 }
 
-function isRouteActive(currentPath: string | undefined, href: string): boolean {
+function isRouteActive(
+  currentPath: string | undefined,
+  href: string,
+  exact = false,
+): boolean {
   if (!currentPath) {
     return false;
   }
@@ -49,25 +56,38 @@ function isRouteActive(currentPath: string | undefined, href: string): boolean {
     return true;
   }
   if (href === "" || href === "/") {
+    return (
+      href === "/" &&
+      (currentPath.startsWith("/?") || currentPath.startsWith("/#"))
+    );
+  }
+  if (href.includes("?") || href.includes("#")) {
+    return false;
+  }
+  if (
+    currentPath.startsWith(`${href}?`) ||
+    currentPath.startsWith(`${href}#`)
+  ) {
+    return true;
+  }
+  if (exact) {
     return false;
   }
   const prefix = href.endsWith("/") ? href : `${href}/`;
-  return (
-    currentPath.startsWith(prefix) ||
-    currentPath.startsWith(`${href}?`) ||
-    currentPath.startsWith(`${href}#`)
-  );
+  return currentPath.startsWith(prefix);
 }
 
 function isSectionActive(item: NavItemConfig, currentPath?: string): boolean {
   if (!currentPath) {
     return false;
   }
-  if (isRouteActive(currentPath, item.href)) {
+  if (isRouteActive(currentPath, item.href, item.exact)) {
     return true;
   }
   return Boolean(
-    item.subsections?.some((sub) => isRouteActive(currentPath, sub.href)),
+    item.subsections?.some((sub) =>
+      isRouteActive(currentPath, sub.href, sub.exact),
+    ),
   );
 }
 
@@ -147,7 +167,9 @@ function NavSectionItem({
   }>;
 }) {
   const sectionActive = isSectionActive(item, currentPath);
-  const [isOpen, setIsOpen] = useState(sectionActive);
+  const [isOpen, setIsOpen] = useState(
+    Boolean(item.defaultOpen) || sectionActive,
+  );
 
   useEffect(() => {
     if (sectionActive) {
@@ -194,7 +216,11 @@ function NavSectionItem({
       <Collapse open={isOpen}>
         <ul className="space-y-0.5 pb-1">
           {item.subsections?.map((subsection, index) => {
-            const isSubActive = isRouteActive(currentPath, subsection.href);
+            const isSubActive = isRouteActive(
+              currentPath,
+              subsection.href,
+              subsection.exact,
+            );
             const subKey = subsection.key ?? subsection.href ?? String(index);
 
             return (
@@ -242,7 +268,7 @@ function NavLinkItem({
     "aria-current"?: "page" | undefined;
   }>;
 }) {
-  const isActive = isRouteActive(currentPath, item.href);
+  const isActive = isRouteActive(currentPath, item.href, item.exact);
   const Icon = item.icon;
 
   return (

@@ -78,7 +78,7 @@
       "version": "2.2.0",
       "dependencies": {
         "@fontsource/estedad": "^5.3.0",
-        "@fontsource/ibm-plex-mono": "^5.3.0",
+        "@fontsource/ibm-plex-mono": "^6.0.0",
         "@fontsource/inter": "^5.3.0",
         "@fontsource/vazirmatn": "^5.3.0",
         "@material/material-color-utilities": "0.3.0",
@@ -94,7 +94,7 @@
     },
     "packages/ui": {
       "name": "@manovaspace/ui",
-      "version": "1.25.1",
+      "version": "1.26.1",
       "dependencies": {
         "@manovaspace/tokens": "^2.2.0",
         "class-variance-authority": "^0.7.1",
@@ -317,7 +317,7 @@
 
     "@fontsource/estedad": ["@fontsource/estedad@5.3.0", "", {}, "sha512-gORXc4WfyTcOLxr+X+scZv7CrydZf6kHm+dimQCuHCzDrbfqh9HS452HbT9U/DJGvnnVk7HqnffU2zOtHKTOGg=="],
 
-    "@fontsource/ibm-plex-mono": ["@fontsource/ibm-plex-mono@5.3.0", "", {}, "sha512-eTgnZjZEGk1QtD3ZstF+Vclo2HLAni8YMy34/DxllwZvyz1lR/1RF/xTiAquOBO7MvqBx8D2Ig2WCPMVfdZu7Q=="],
+    "@fontsource/ibm-plex-mono": ["@fontsource/ibm-plex-mono@6.0.2", "", {}, "sha512-V/9XUpu/iwziyfqqoXkUIaj5ZtlEqXOazKImPg9WSL2vlx4GK1zUhSgnquJuv8S4f+FGAl9YdQCBsa16OR0sig=="],
 
     "@fontsource/inter": ["@fontsource/inter@5.3.0", "", {}, "sha512-RofMylZmjlJEfELXeNHFWBRcSs75rGU/6bV2S2jfnvv/3rPXPGe0LgUJTklcHZ9lM4OZmAVFhcJPnACfb91A3g=="],
 
